@@ -1,4 +1,4 @@
-nIssues = 1400
+nIssues = 1700
 
 # create fetch_issues.bat
 with open('fetch_issues.bat', 'w') as file:
