@@ -3,11 +3,11 @@ import warnings
 from collections import defaultdict
 from os.path import abspath, join
 
-currentDevVersion = '3.17'
+currentDevVersion = '4.0.0'
 currentDevReleaseDate = '2025-11-09'
 skipDevVersion = False
 
-releaseHeader = {}
+# releaseHeader = {}
 
 with open('fetch_releases.txt') as file:
     releases = json.loads(file.read())
@@ -28,8 +28,8 @@ for edit in text.split('\n\n'):
     lines = edit.split('\n')
     if lines[0].startswith('# Version'):
         currentVersion = lines[0].split()[-1]
-        if lines[1] != '':
-            releaseHeader[currentVersion] = '\n'.join(lines[1:])
+        # if lines[1] != '':
+        #    releaseHeader[currentVersion] = '\n'.join(lines[1:])
         continue
 
     if not lines[0].startswith('* '):
@@ -162,14 +162,15 @@ How to provide manual edits
                 continue
             file.write(f'## Version {version} ({currentDevReleaseDate})\n')
         else:
-            releaseDate = None
-            for release in releases:
-                if release['tagName'] == 'v' + version + '.0':
-                    releaseDate = release['publishedAt'][:10]
-            if releaseDate is None:
-                releaseDate = {'3.11': '2022-10-09'}[version]
+            releaseDate = '-'
+            # for release in releases:
+            #    if release['tagName'] == 'v' + version + '.0':
+            #        releaseDate = release['publishedAt'][:10]
+            # if releaseDate is None:
+            #    releaseDate = {
+            #        '3.11': '2022-10-09'}[version]
             file.write(f'## Version {version} ({releaseDate})\n')
-        file.write(releaseHeader[version] + '\n')
+        # file.write(releaseHeader[version] + '\n')
         file.write('### New Features\n')
 
         appFeatures = list()
