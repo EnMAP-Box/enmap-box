@@ -7,7 +7,12 @@ from enmapbox.gui.about import AboutDialog
 from enmapbox.qgispluginsupport.qps.resources import ResourceBrowser
 from enmapbox.testing import EnMAPBoxTestCase, start_app
 
-start_app()
+app = start_app()
+app.setStyle('Fusion')
+app.setUITheme('default')
+app.setUITheme('Blend of Gray')
+app.setUITheme('Night Mapping')
+
 initAll()
 
 

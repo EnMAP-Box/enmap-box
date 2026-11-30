@@ -1,8 +1,10 @@
 import pathlib
+import sys
+
 from qgis.testing import start_app
 
 DIR_REPO = pathlib.Path(__file__).parents[1]
-
+sys.path.append(str(DIR_REPO))
 
 app = start_app()
 
