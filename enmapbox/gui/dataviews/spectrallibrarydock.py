@@ -1,14 +1,15 @@
 from typing import Optional, List
 
+from qgis.PyQt.QtCore import QMetaType
+from qgis.PyQt.QtGui import QDragEnterEvent
+from qgis.PyQt.QtWidgets import QMenu
+from qgis.core import QgsVectorLayer, QgsProject, edit, QgsField
+
 from enmapbox.gui.dataviews.docks import Dock
 from enmapbox.gui.mimedata import extractMapLayers
 from enmapbox.qgispluginsupport.qps.speclib.core import profile_fields
 from enmapbox.qgispluginsupport.qps.speclib.core.spectrallibrary import SpectralLibraryUtils
 from enmapbox.qgispluginsupport.qps.speclib.gui.spectrallibrarywidget import SpectralLibraryWidget
-from qgis.PyQt.QtCore import QMetaType
-from qgis.PyQt.QtGui import QDragEnterEvent
-from qgis.PyQt.QtWidgets import QMenu
-from qgis.core import QgsVectorLayer, QgsProject, edit, QgsField
 
 
 class SpectralLibraryDock(Dock):
@@ -85,8 +86,8 @@ class SpectralLibraryDock(Dock):
         # self.dataSourceManager().addDataSources([sl])
         self.mDefaultSpeclibId = sl.id()
 
-        # for n in profile_fields:
-        #    self.speclibWidget().createProfileVisualization(sl, n)
+        for n in profile_fields:
+            self.speclibWidget().createProfileVisualization(sl, n)
 
         def updateName():
             """Updates the name of the dock or default layer if the other has changed its name"""

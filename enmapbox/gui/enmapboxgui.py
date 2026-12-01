@@ -1680,10 +1680,10 @@ class EnMAPBox(QgisInterface):
             slw.sigFilesCreated.connect(self.addSources)
 
             sl = None
-            # create a standard in-memory library shown in the dock
-            if len(slw.sourceLayers()) == 0:
-                sl = dock.createDefaultSpeclib()
-                self.dataSourceManager().addDataSources([sl])
+            # # create a standard in-memory library shown in the dock
+            # if len(slw.sourceLayers()) == 0:
+            #     sl = dock.createDefaultSpeclib()
+            #     self.dataSourceManager().addDataSources([sl])
             self.dataSourceManager().addDataSources(slw.sourceLayers())
 
             bridge = self.spectralProfileSourcePanel().mBridge
@@ -1770,31 +1770,24 @@ class EnMAPBox(QgisInterface):
 
         panel: SpectralProfileSourcePanel = self.spectralProfileSourcePanel()
         bridge: SpectralProfileBridge = panel.mBridge
+        # show profile source panel to the user at least once
         if not panel.property('has_been_shown_once'):
             panel.setUserVisible(True)
             panel.setProperty('has_been_shown_once', True)
 
-        # create a new dock if none exists
-        if len(self.docks(SpectralLibraryDock)) == 0:
-            self.createDock(SpectralLibraryDock)
+        # # create a new dock if none exists
+        # new_dock = None
+        # if len(self.docks(SpectralLibraryDock)) == 0:
+        #     new_dock = self.createDock(SpectralLibraryDock)
+        #     s = ""
 
-        # if no connection exists between sources and destination, create at least on
+        # if no connection exists between sources and destination, create a new dock and connection
         if len(bridge) == 0:
-            # if undefined, use an in-memory speclib to store profiles
-            sl = None
-            for d in self.docks(SpectralLibraryDock):
-                d: SpectralLibraryDock
-                if lyr := d.defaultSpeclib():
-                    sl = lyr
-                    break
-
-            if sl is None:
-                for d in self.docks(SpectralLibraryDock):
-                    d: SpectralLibraryDock
-                    sl = d.createDefaultSpeclib()
-                    self.dataSourceManager().addDataSources([sl])
-
+            # the dock is new, use it to store profiles
+            new_dock = self.createDock(SpectralLibraryDock)
+            sl = new_dock.defaultSpeclib()
             if isinstance(sl, QgsVectorLayer):
+                # create a new source - speclib connection
                 node: SpectralFeatureGeneratorNode = bridge.createFeatureGenerator()
                 node.setSpeclib(sl)
                 bridge.setDefaultSources(node)
@@ -2298,7 +2291,12 @@ class EnMAPBox(QgisInterface):
         :param kwds:
         :return:
         """
-        return self.mDockManager.createDock(*args, **kwds)
+        d = self.mDockManager.createDock(*args, **kwds)
+        if isinstance(d, SpectralLibraryDock):
+            if d.defaultSpeclib() is None:
+                sl = d.createDefaultSpeclib()
+                self.dataSourceManager().addDataSources([sl])
+        return d
 
     def removeDock(self, *args, **kwds):
         """

@@ -39,58 +39,62 @@ class TestCustomProcessingParameterWidgets(TestCase):
 
         # we create several algos, which are using those widgets
         dialogs = []
+
+        def getId(alg):
+            return 'enmapbox:' + alg.id()
+
         if 1:
             # ProcessingParameterCodeEditWidgetWrapper
             dialogs.append(enmapBox.showProcessingAlgorithmDialog(
-                PrepareUnsupervisedDatasetFromCodeAlgorithm(), parameters=None
+                getId(PrepareUnsupervisedDatasetFromCodeAlgorithm()), parameters=None
             ))
 
         if 1:
             # ProcessingParameterCreationProfileWidgetWrapper
             dialogs.append(enmapBox.showProcessingAlgorithmDialog(
-                SaveRasterAsAlgorithm(), parameters=None
+                getId(SaveRasterAsAlgorithm()), parameters=None
             ))
 
         # ProcessingParameterEstimatorCodeEditWrapper
         if 1:
             # Regressor
             dialogs.append(enmapBox.showProcessingAlgorithmDialog(
-                RegressionWorkflowAlgorithm(), parameters=None
+                getId(RegressionWorkflowAlgorithm()), parameters=None
             ))
         if 1:
             # Classifier
             dialogs.append(enmapBox.showProcessingAlgorithmDialog(
-                ClassificationWorkflowAlgorithm(), parameters=None
+                getId(ClassificationWorkflowAlgorithm()), parameters=None
             ))
 
             # ProcessingParameterRasterMathCodeEditWidgetWrapper
         if 1:
             dialogs.append(enmapBox.showProcessingAlgorithmDialog(
-                RasterMathAlgorithm(), parameters=None
+                getId(RasterMathAlgorithm()), parameters=None
             ))
 
         # ProcessingParameterSkopsFileWidgetWrapper
         if 1:
             dialogs.append(enmapBox.showProcessingAlgorithmDialog(
-                ExportDatasetToFilesAlgorithm(), parameters=None
+                getId(ExportDatasetToFilesAlgorithm()), parameters=None
             ))
 
         # ProcessingParameterSkopsFileClassificationDatasetWidgetWrapper
         if 1:
             dialogs.append(enmapBox.showProcessingAlgorithmDialog(
-                ClassificationWorkflowAlgorithm(), parameters=None
+                getId(ClassificationWorkflowAlgorithm()), parameters=None
             ))
 
         # ProcessingParameterSkopsFileRegressionDatasetWidgetWrapper
         if 1:
             dialogs.append(enmapBox.showProcessingAlgorithmDialog(
-                RegressionWorkflowAlgorithm(), parameters=None
+                getId(RegressionWorkflowAlgorithm()), parameters=None
             ))
 
         # ProcessingParameterSkopsFileUnsupervisedDatasetWidgetWrapper
         if 1:
             dialogs.append(enmapBox.showProcessingAlgorithmDialog(
-                FitPcaAlgorithm(), parameters=None
+                getId(FitPcaAlgorithm()), parameters=None
             ))
 
         self.showGui(enmapBox.ui)

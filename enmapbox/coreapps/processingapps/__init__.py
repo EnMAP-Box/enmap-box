@@ -40,7 +40,7 @@ class ProcessingApps(EnMAPBoxApplication):
             if isinstance(alg, RasterMathAlgorithm):
                 a.setIcon(self.numpyIcon())
             a.triggered.connect(self.startAlgorithm)
-            a.algorithm = alg
+            a.algorithm = 'enmapbox:' + alg.id()
 
     def startAlgorithm(self, *args):
         a: QAction = self.sender()
