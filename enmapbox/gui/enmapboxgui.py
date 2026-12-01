@@ -2641,6 +2641,11 @@ class EnMAPBox(QgisInterface):
         if not isinstance(algorithm, QgsProcessingAlgorithm):
             raise QgsProcessingException(f'Not a QgsProcessingAlgorithm: {algorithm}')
 
+        if QgsApplication.processingRegistry().algorithmById(algorithm.id()) is None:
+            raise QgsProcessingException(
+                f'Algorithm with id "{algorithm.id()}" is not registered in QGIS Processing Registry'
+            )
+
         dlg = algorithm.createCustomParametersWidget(parent)
         if not dlg:
             processing_context = self.processingContext()
