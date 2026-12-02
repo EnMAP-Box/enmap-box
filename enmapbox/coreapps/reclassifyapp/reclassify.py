@@ -83,7 +83,7 @@ def reclassify(layerSrc: QgsRasterLayer, dstClassScheme: ClassificationScheme, l
     from enmapbox.gui.enmapboxgui import EnMAPBox
     enmapBox = EnMAPBox.instance()
     if isinstance(enmapBox, EnMAPBox):
-        enmapBox.showProcessingAlgorithmDialog(alg, parameters, True)
+        enmapBox.showProcessingAlgorithmDialog(alg.fullId(), parameters, True)
 
 
 class ReclassifyTableModel(QAbstractTableModel):

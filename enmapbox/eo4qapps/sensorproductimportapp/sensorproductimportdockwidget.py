@@ -127,7 +127,7 @@ class SensorProductImportDockWidget(QDockWidget):
                 alreadyExists &= exists(value)
         if not alreadyExists:
             dialog: AlgorithmDialogWrapper = EnMAPBox.showProcessingAlgorithmDialog(
-                alg, parameters, True, True, AlgorithmDialogWrapper, False
+                alg.fullId(), parameters, True, True, AlgorithmDialogWrapper, False
             )
             if not dialog.finishedSuccessful:
                 return

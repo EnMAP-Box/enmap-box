@@ -1974,7 +1974,7 @@ class DockManagerLayerTreeModelMenuProvider(QgsLayerTreeViewMenuProvider):
         if isinstance(layer, QgsRasterLayer):
             from enmapboxprocessing.algorithm.saverasterlayerasalgorithm import SaveRasterAsAlgorithm
             parameters = {SaveRasterAsAlgorithm.P_RASTER: layer}
-            emb.showProcessingAlgorithmDialog(SaveRasterAsAlgorithm(), parameters, parent=None)
+            emb.showProcessingAlgorithmDialog(SaveRasterAsAlgorithm().fullId(), parameters, parent=None)
 
         elif isinstance(layer, QgsVectorLayer):
             parameters = dict(INPUT=layer)
@@ -2004,7 +2004,7 @@ class DockManagerLayerTreeModelMenuProvider(QgsLayerTreeViewMenuProvider):
             from enmapboxprocessing.algorithm.saverasterlayerasalgorithm import SaveRasterAsAlgorithm
             parameters = {SaveRasterAsAlgorithm.P_RASTER: layer}
             dlg = enmapBox.showProcessingAlgorithmDialog(
-                SaveRasterAsAlgorithm(), parameters, modal=True
+                SaveRasterAsAlgorithm().fullId(), parameters, modal=True
             )
         elif isinstance(layer, QgsVectorLayer):
             parameters = {'INPUT': layer}
@@ -2147,7 +2147,7 @@ class DockManagerLayerTreeModelMenuProvider(QgsLayerTreeViewMenuProvider):
         action = self.mDockTreeView.sender()
         alg: EnMAPProcessingAlgorithm = action.alg
         parameters: Dict = action.parameters
-        enmapBox.showProcessingAlgorithmDialog(alg, parameters, True, True)
+        enmapBox.showProcessingAlgorithmDialog(alg.fullId(), parameters, True, True)
 
     def onRasterLayerStylingClicked(self, layer: QgsRasterLayer):
         from rasterlayerstylingapp import RasterLayerStylingApp

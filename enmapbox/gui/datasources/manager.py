@@ -582,7 +582,7 @@ class DataSourceManagerTreeView(TreeView):
 
         if isinstance(dataSource, RasterDataSource):
             parameters = {SaveRasterAsAlgorithm.P_RASTER: dataSource.source()}
-            emb.showProcessingAlgorithmDialog(SaveRasterAsAlgorithm(), parameters)
+            emb.showProcessingAlgorithmDialog(SaveRasterAsAlgorithm().fullId(), parameters)
 
         elif isinstance(dataSource, VectorDataSource):
             parameters = dict(INPUT=dataSource.source())

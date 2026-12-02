@@ -108,6 +108,13 @@ class EnMAPProcessingAlgorithm(QgsProcessingAlgorithm):
     def name(self) -> str:
         return self._generateId(self.displayName())
 
+    def fullId(self):
+        providerPrefix = 'enmapbox:'
+        if self.id().startswith(providerPrefix):
+            return self.id()
+        else:
+            return providerPrefix + self.id()
+
     def initAlgorithm(self, configuration: Dict[str, Any] = None):
         raise NotImplementedError
 
