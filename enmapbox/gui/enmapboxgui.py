@@ -1583,7 +1583,7 @@ class EnMAPBox(QgisInterface):
     def onActionAddProductTriggered(self):
         a = self.sender()
         alg: EnMAPProcessingAlgorithm = a.alg
-        self.showProcessingAlgorithmDialog(alg)
+        self.showProcessingAlgorithmDialog(alg.fullId())
 
     def _mapToolButton(self, action) -> Optional[QToolButton]:
         for toolBar in self.ui.findChildren(QToolBar):

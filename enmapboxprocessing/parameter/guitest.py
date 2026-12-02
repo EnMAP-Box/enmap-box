@@ -19,55 +19,55 @@ enmapBox.openExampleData(mapWindows=1)
 if 0:
     # ProcessingParameterCodeEditWidgetWrapper
     enmapBox.showProcessingAlgorithmDialog(
-        PrepareUnsupervisedDatasetFromCodeAlgorithm(), parameters=None
+        PrepareUnsupervisedDatasetFromCodeAlgorithm().fullId(), parameters=None
     )
 
 if 0:
     # ProcessingParameterCreationProfileWidgetWrapper
     enmapBox.showProcessingAlgorithmDialog(
-        SaveRasterAsAlgorithm(), parameters=None
+        SaveRasterAsAlgorithm().fullId(), parameters=None
     )
 
 # ProcessingParameterEstimatorCodeEditWrapper
 if 0:
     # Regressor
     enmapBox.showProcessingAlgorithmDialog(
-        RegressionWorkflowAlgorithm(), parameters=None
+        RegressionWorkflowAlgorithm().fullId(), parameters=None
     )
 if 0:
     # Classifier
     enmapBox.showProcessingAlgorithmDialog(
-        ClassificationWorkflowAlgorithm(), parameters=None
+        ClassificationWorkflowAlgorithm().fullId(), parameters=None
     )
 
     # ProcessingParameterRasterMathCodeEditWidgetWrapper
 if 0:
     enmapBox.showProcessingAlgorithmDialog(
-        RasterMathAlgorithm(), parameters=None
+        RasterMathAlgorithm().fullId(), parameters=None
     )
 
 # ProcessingParameterSkopsFileWidgetWrapper
 if 0:
     enmapBox.showProcessingAlgorithmDialog(
-        ExportDatasetToFilesAlgorithm(), parameters=None
+        ExportDatasetToFilesAlgorithm().fullId(), parameters=None
     )
 
 # ProcessingParameterSkopsFileClassificationDatasetWidgetWrapper
 if 0:
     enmapBox.showProcessingAlgorithmDialog(
-        ClassificationWorkflowAlgorithm(), parameters=None
+        ClassificationWorkflowAlgorithm().fullId(), parameters=None
     )
 
 # ProcessingParameterSkopsFileRegressionDatasetWidgetWrapper
 if 0:
     enmapBox.showProcessingAlgorithmDialog(
-        RegressionWorkflowAlgorithm(), parameters=None
+        RegressionWorkflowAlgorithm().fullId(), parameters=None
     )
 
 # ProcessingParameterSkopsFileUnsupervisedDatasetWidgetWrapper
 if 1:
     enmapBox.showProcessingAlgorithmDialog(
-        FitPcaAlgorithm(), parameters=None
+        FitPcaAlgorithm().fullId(), parameters=None
     )
 
 qgsApp.exec()

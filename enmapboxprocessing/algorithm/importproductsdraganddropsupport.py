@@ -66,7 +66,7 @@ def tryToImportSensorProducts(filename: str) -> List[QgsMapLayer]:
                 if not alreadyExists:
                     enmapBox = EnMAPBox.instance()
                     dialog: AlgorithmDialogWrapper = enmapBox.showProcessingAlgorithmDialog(
-                        alg, parameters, True, True, AlgorithmDialogWrapper, False
+                        alg.fullId(), parameters, True, True, AlgorithmDialogWrapper, False
                     )
                     if not dialog.finishedSuccessful:
                         continue

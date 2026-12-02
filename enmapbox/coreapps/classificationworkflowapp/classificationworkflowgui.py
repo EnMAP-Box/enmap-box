@@ -434,7 +434,7 @@ class ClassificationWorkflowGui(QMainWindow):
             autoRun = self.mDialogAutoRun.isChecked()
         wrapper = self._createAlgorithmDialogWrapper()
         dialog = self.enmapBox.showProcessingAlgorithmDialog(
-            alg, parameters=parameters, show=True, modal=True, wrapper=wrapper, auto_run=autoRun
+            alg.fullId(), parameters=parameters, show=True, modal=True, wrapper=wrapper, auto_run=autoRun
         )
 
         if dialog.finishedSuccessful:
