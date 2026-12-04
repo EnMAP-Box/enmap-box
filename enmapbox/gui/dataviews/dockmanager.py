@@ -27,6 +27,7 @@ from typing import Optional, List, Dict, Union, Any
 from qgis.PyQt.QtCore import QSize
 from qgis.PyQt.QtCore import Qt, QMimeData, QModelIndex, QObject, QTimer, pyqtSignal, QEvent, \
     QSortFilterProxyModel, QCoreApplication
+from qgis.PyQt.QtGui import QColor
 from qgis.PyQt.QtGui import QIcon, QDragEnterEvent, QDragMoveEvent, QDropEvent, QDragLeaveEvent
 from qgis.PyQt.QtWidgets import QHeaderView, QMenu, QAbstractItemView, QApplication, QWidget, QToolButton, QAction
 from qgis.PyQt.QtXml import QDomDocument, QDomElement
@@ -35,11 +36,11 @@ from qgis.core import Qgis, QgsCoordinateReferenceSystem, QgsMapLayer, QgsVector
     QgsLayerTreeLayer, QgsLayerTreeNode, QgsLayerTreeGroup, \
     QgsLayerTreeModelLegendNode, QgsLayerTree, QgsLayerTreeModel, QgsLayerTreeUtils, \
     QgsPalettedRasterRenderer
-from qgis.core import QgsWkbTypes
 from qgis.gui import QgsLayerTreeProxyModel
 from qgis.gui import QgsLayerTreeView, \
     QgsMapCanvas, QgsLayerTreeViewMenuProvider, QgsLayerTreeMapCanvasBridge, QgsDockWidget, QgsMessageBar
 
+from enmapbox.enmapboxsettings import EnMAPBoxSettings
 from enmapbox.gui.datasources.datasources import DataSource, ModelDataSource
 from enmapbox.gui.datasources.manager import DataSourceManager
 from enmapbox.gui.dataviews.attributetabledock import AttributeTableDock
@@ -635,37 +636,41 @@ class DockManager(QObject):
 
             # new_sources = self.mDataSourceManager.addDataSources(layers + textfiles)
 
-            dropped_speclibs = [lyr for lyr in layers if is_spectral_library(lyr)]
-            dropped_maplayers = [lyr for lyr in layers if isinstance(lyr, QgsMapLayer) and lyr.isValid()]
+            dropped_speclibs = []  # = [lyr for lyr in layers if is_spectral_library(lyr)]
+            dropped_maplayers = []  # [lyr for lyr in layers if isinstance(lyr, QgsMapLayer) and lyr.isValid()]
+            dropped_tables = []
 
-            # open spectral Library dock for new speclibs
-
-            if len(dropped_speclibs) > 0:
-                # show 1st speclib
-                from enmapbox.gui.dataviews.spectrallibrarydock import SpectralLibraryDock
-                NEW_DOCK = self.createDock(SpectralLibraryDock, speclib=dropped_speclibs[0])
-                if not isinstance(NEW_DOCK, SpectralLibraryDock):
-                    raise ValueError('Unable to create SpectralLibraryDock')
-
-            # open map dock for other map layers
-
-            # exclude vector layers without geometry
-            dropped_maplayers = [
-                lyr for lyr in dropped_maplayers
-                if not (
-                    isinstance(lyr, QgsVectorLayer) and lyr.geometryType()
-                    in [QgsWkbTypes.UnknownGeometry, QgsWkbTypes.NullGeometry]
-                )
-            ]
+            layers = [lyr for lyr in layers if isinstance(lyr, QgsMapLayer) and lyr.isValid()]
+            self.project().addMapLayers(layers)
+            for lyr in layers:
+                if isinstance(lyr, QgsVectorLayer):
+                    if is_spectral_library(lyr):
+                        dropped_speclibs.append(lyr)
+                    elif lyr.geometryType() in [Qgis.GeometryType.Unknown, Qgis.GeometryType.Null]:
+                        dropped_tables.append(lyr)
+                    else:
+                        dropped_maplayers.append(lyr)
+                else:
+                    dropped_maplayers.append(lyr)
 
             if len(dropped_maplayers) > 0:
-                from enmapbox.gui.dataviews.mapdock import MapDock
                 NEW_DOCK = self.createDock(MapDock)
                 if not isinstance(NEW_DOCK, MapDock):
                     raise ValueError('Unable to create MapDock')
                 # layers = [s.asMapLayer() for s in dropped_maplayers]
                 NEW_DOCK.addLayers(dropped_maplayers)
 
+            if len(dropped_speclibs) > 0:
+                # show 1st speclib
+                NEW_DOCK = self.createDock(SpectralLibraryDock, speclib=dropped_speclibs[0])
+                if not isinstance(NEW_DOCK, SpectralLibraryDock):
+                    raise ValueError('Unable to create SpectralLibraryDock')
+
+            if len(dropped_tables) > 0:
+                for lyr in dropped_tables:
+                    NEW_DOCK: AttributeTableDock = self.createDock(AttributeTableDock, layer=lyr)
+                    if not isinstance(NEW_DOCK, AttributeTableDock):
+                        raise ValueError('Unable to create AttributeTableDock')
             event.accept()
 
     def __len__(self):
@@ -755,6 +760,9 @@ class DockManager(QObject):
         kwds['area'] = dockArea
         # kwds['parent'] = dockArea
         dock = None
+
+        settings = EnMAPBoxSettings()
+        # emb = self.enmapBoxInstance()
         if issubclass(cls, MapDock):  # allow subclasses
             dock = cls(*args, **kwds)
 
@@ -770,6 +778,10 @@ class DockManager(QObject):
             dock.mapCanvas().setPreviewJobsEnabled(True)
             dock.mapCanvas().setCachingEnabled(True)
             dock.mapCanvas().setMapUpdateInterval(250)
+
+            c = settings.value(EnMAPBoxSettings.MAP_BACKGROUND)
+            if isinstance(c, QColor):
+                dock.mapCanvas().setCanvasColor(c)
 
         elif cls == TextDock:  # todo: allow subclasses for other dock types as well
             dock = TextDock(*args, **kwds)
@@ -791,14 +803,17 @@ class DockManager(QObject):
                 dock.mSpeclibWidget.setMainMessageBar(self.mMessageBar)
 
         elif cls == AttributeTableDock:
+            dock = AttributeTableDock(*args, **kwds)
             layer = kwds.pop('layer', None)
-            if not isinstance(layer, QgsVectorLayer):
-                raise ValueError('QgsVectorLayer "layer" is not defined')
-            self.project().addMapLayer(layer)
-            dock = AttributeTableDock(layer, *args, **kwds)
-            layer.willBeDeleted.connect(lambda *args, d=dock: self.removeDock(d))
+
             if isinstance(self.mMessageBar, QgsMessageBar):
-                dock.attributeTableWidget.setMainMessageBar(self.mMessageBar)
+                dock.setMessageBar(self.mMessageBar)
+
+            if isinstance(layer, QgsVectorLayer):
+                self.project().addMapLayer(layer)
+                layer.willBeDeleted.connect(lambda *args, d=dock: self.removeDock(d))
+                dock.setVectorLayer(layer)
+
         else:
             raise Exception('Unknown dock type: {}'.format(dockType))
         # dock.setParent(dockArea)

@@ -1723,12 +1723,12 @@ class EnMAPBox(QgisInterface):
                 # QTimer.singleShot(1000, lambda *args, mc=dock.mapCanvas(): mc.zoomToFullExtent())
 
         if isinstance(dock, AttributeTableDock):
-            dock.attributeTableWidget.setVectorLayerTools(self.mVectorLayerTools)
-
-        if isinstance(dock, SpectralLibraryDock):
-            slw = dock.speclibWidget()
-            # slw.sigMapCenterRequested.connect(self.mVectorLayerTools.sigPanRequest)
-            # dock.speclibWidget().setVectorLayerTools(self.mVectorLayerTools)
+            dock.setVectorLayerTools(self.mVectorLayerTools)
+            self.dataSourceManager().addDataSources([dock.vectorLayer()])
+        # if isinstance(dock, SpectralLibraryDock):
+        #     slw = dock.speclibWidget()
+        #     # slw.sigMapCenterRequested.connect(self.mVectorLayerTools.sigPanRequest)
+        #     # dock.speclibWidget().setVectorLayerTools(self.mVectorLayerTools)
 
         self.sigDockAdded.emit(dock)
 
