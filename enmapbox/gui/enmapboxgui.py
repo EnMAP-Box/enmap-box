@@ -47,6 +47,7 @@ from qgis.core import (
     QgsProcessingAlgRunnerTask, QgsRectangle, edit
 )
 from qgis.core import QgsProviderSublayerDetails
+from qgis.gui import QgsFieldCalculator
 from qgis.gui import (
     QgsMapCanvas, QgsMapTool, QgisInterface, QgsMessageBar, QgsMessageViewer, QgsMessageBarItem,
     QgsMapLayerConfigWidgetFactory, QgsAttributeTableFilterModel, QgsSymbolSelectorDialog,
@@ -1675,6 +1676,7 @@ class EnMAPBox(QgisInterface):
 
             slw.sigOpenAttributeTableRequest.connect(self.showAttributeTable)
             slw.sigOpenLayerPropertiesRequest.connect(self.showLayerProperties)
+            slw.sigOpenFieldCalculatorRequest.connect(self.showFieldCalculator)
             # slw.plotWidget().backgroundBrush().setColor(QColor('black'))
             self.spectralProfileSourcePanel().addSpectralLibraryWidgets(slw)
             slw.sigFilesCreated.connect(self.addSources)
@@ -1721,12 +1723,12 @@ class EnMAPBox(QgisInterface):
                 # QTimer.singleShot(1000, lambda *args, mc=dock.mapCanvas(): mc.zoomToFullExtent())
 
         if isinstance(dock, AttributeTableDock):
-            dock.attributeTableWidget.setVectorLayerTools(self.mVectorLayerTools)
-
-        if isinstance(dock, SpectralLibraryDock):
-            slw = dock.speclibWidget()
-            # slw.sigMapCenterRequested.connect(self.mVectorLayerTools.sigPanRequest)
-            # dock.speclibWidget().setVectorLayerTools(self.mVectorLayerTools)
+            dock.setVectorLayerTools(self.mVectorLayerTools)
+            self.dataSourceManager().addDataSources([dock.vectorLayer()])
+        # if isinstance(dock, SpectralLibraryDock):
+        #     slw = dock.speclibWidget()
+        #     # slw.sigMapCenterRequested.connect(self.mVectorLayerTools.sigPanRequest)
+        #     # dock.speclibWidget().setVectorLayerTools(self.mVectorLayerTools)
 
         self.sigDockAdded.emit(dock)
 
@@ -2393,6 +2395,22 @@ class EnMAPBox(QgisInterface):
         :return: QMenu
         """
         return self.ui.menusWithTitle(title)
+
+    def showFieldCalculator(self, mapLayer: Union[None, str, QgsMapLayer], **kwargs):
+        """
+        Show a field calculator dialog for a vector layer
+        """
+        if isinstance(mapLayer, str):
+            mapLayer = self.project().mapLayer(mapLayer)
+        elif mapLayer is None:
+            mapLayer = self.currentLayer()
+        if isinstance(mapLayer, QgsVectorLayer):
+
+            with TemporaryGlobalLayerContext(mapLayer.project()) as _:
+                p = QWidget()
+                calc: QgsFieldCalculator = QgsFieldCalculator(mapLayer, p)
+                if calc.exec() == QDialog.DialogCode.Accepted:
+                    pass
 
     def showLayerProperties(self, mapLayer: Union[None, str, QgsMapLayer] = None, **kwargs):
         """
