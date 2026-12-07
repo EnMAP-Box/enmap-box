@@ -34,13 +34,13 @@ from typing import Union, Optional, Iterator, Pattern
 
 import docutils.core
 import markdown
+from qgis.core import QgsFileUtils, QgsUserProfile, QgsUserProfileManager
+from qgis.testing import start_app
 
 import enmapbox
 from enmapbox import DIR_REPO
 from enmapbox.qgispluginsupport.qps.make.deploy import QGISMetadataFileWriter, userProfileManager
 from enmapbox.qgispluginsupport.qps.utils import zipdir
-from qgis.core import QgsFileUtils, QgsUserProfile, QgsUserProfileManager
-from qgis.testing import start_app
 
 app = start_app()
 # consider default Git location on Windows systems to avoid creating a Start-Up Script
@@ -139,7 +139,8 @@ def create_enmapbox_plugin(include_testdata: bool = False,
         else:
             profileName = profileManager.defaultProfileName()
         if not profileManager.profileExists(profileName):
-            raise ValueError(f'QGIS profile "{profileName}" does not exist in {profileManager.allProfiles()}')
+            raise ValueError(f'QGIS profile "{profileName}" does not exist in {profileManager.allProfiles()}'
+                             f'Create with "qgis --profile <profile_name>" first.')
 
         profileManager.setActiveUserProfile(profileName)
         profile: QgsUserProfile = profileManager.userProfile()
