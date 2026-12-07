@@ -1383,7 +1383,7 @@ class EnMAPBox(QgisInterface):
         self.ui.mActionAddMimeView.triggered.connect(lambda: self.mDockManager.createDock(DockTypes.MimeDataDock))
         self.ui.mActionAddSpeclibView.triggered.connect(
             # lambda: self.mDockManager.createDock(DockTypes.SpectralLibraryDock)
-            lambda: self.createSpectralLibraryDock(),
+            lambda: self.createSpectralLibraryDock(create_default_speclib=True),
         )
         self.ui.mActionLoadExampleData.triggered.connect(lambda: self.openExampleData(
             mapWindows=1 if len(self.mDockManager.docks(MapDock)) == 0 else 0))
@@ -2267,6 +2267,13 @@ class EnMAPBox(QgisInterface):
             sources = [s.source() for s in sources]
         return sources
 
+    def createAttributeTableDock(self, layer: QgsVectorLayer,
+                                 *args,
+                                 position: str = 'bottom',
+                                 **kwds):
+
+        return self.createDock(AttributeTableDock, layer=layer, *args, position=position, **kwds)
+
     def createMapDock(self, *args,
                       name='New Map',
                       position='right',
@@ -2279,10 +2286,12 @@ class EnMAPBox(QgisInterface):
     def createSpectralLibraryDock(self, *args,
                                   speclib: Optional[QgsVectorLayer] = None,
                                   name: Optional[str] = None,
+                                  create_default_speclib: bool = False,
                                   position='bottom', relativeTo=None) -> SpectralLibraryDock:
         dock: SpectralLibraryDock = self.createDock(SpectralLibraryDock,
                                                     speclib=speclib, name=name, position=position,
-                                                    relativeTo=relativeTo)
+                                                    relativeTo=relativeTo,
+                                                    create_default_speclib=create_default_speclib)
 
         return dock
 
@@ -2295,9 +2304,12 @@ class EnMAPBox(QgisInterface):
         """
         d = self.mDockManager.createDock(*args, **kwds)
         if isinstance(d, SpectralLibraryDock):
-            if d.defaultSpeclib() is None:
-                sl = d.createDefaultSpeclib()
-                self.dataSourceManager().addDataSources([sl])
+            self.dataSourceManager().addDataSources(
+                d.speclibWidget().spectralLibraries()
+            )
+            # if d.defaultSpeclib() is None:
+            #     sl = d.createDefaultSpeclib()
+            #     self.dataSourceManager().addDataSources([sl])
         return d
 
     def removeDock(self, *args, **kwds):

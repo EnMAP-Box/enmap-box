@@ -20,6 +20,7 @@ from qgis.gui import QgsMapLayerComboBox
 
 from enmapbox import initAll
 from enmapbox.exampledata import enmap
+from enmapbox.gui.dataviews.spectrallibrarydock import SpectralLibraryDock
 from enmapbox.gui.enmapboxgui import EnMAPBox
 from enmapbox.gui.mapcanvas import MapCanvas
 from enmapbox.gui.widgets.createspeclibdialog import CreateSpectralLibraryDialog
@@ -99,7 +100,8 @@ class TestSpeclibs(EnMAPBoxTestCase):
         sl2 = TestObjects.createSpectralLibrary(profile_field_names=['profiles'], wlu='nanometers')
         sl2.setName('MySpeclib2')
         sl.source()
-        enmapBox.createSpectralLibraryDock(speclib=sl)
+        dock = enmapBox.createSpectralLibraryDock(speclib=sl)
+        self.assertIsInstance(dock, SpectralLibraryDock)
         enmapBox.addSources([sl2])
 
         self.showGui(enmapBox.ui)

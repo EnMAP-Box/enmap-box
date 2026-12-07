@@ -5,25 +5,7 @@ from typing import List, Union, Optional
 
 import numpy as np
 import pyqtgraph as pg
-
 import qgis.utils
-from enmapbox.gui.contextmenus import EnMAPBoxAbstractContextMenuProvider
-from enmapbox.gui.datasources.datasources import DataSource, RasterDataSource, VectorDataSource, ModelDataSource
-from enmapbox.gui.datasources.datasourcesets import DataSourceSet
-from enmapbox.gui.datasources.manager import DataSourceManager, DataSourceManagerTreeView
-from enmapbox.gui.datasources.metadata import RasterBandTreeNode
-from enmapbox.gui.dataviews.attributetabledock import AttributeTableDock
-from enmapbox.gui.dataviews.dockmanager import DockTreeNode, MapDockTreeNode, DockManagerLayerTreeModelMenuProvider, \
-    DockTreeView, LayerTreeNode, SpeclibProfileVisualizationGroupNode
-from enmapbox.gui.dataviews.docks import Dock
-from enmapbox.gui.dataviews.mapdock import MapDock
-from enmapbox.gui.dataviews.spectrallibrarydock import SpectralLibraryDock
-from enmapbox.gui.mapcanvas import MapCanvas, CanvasLink
-from enmapbox.qgispluginsupport.qps.crosshair.crosshair import CrosshairDialog
-from enmapbox.qgispluginsupport.qps.layerproperties import showLayerPropertiesDialog
-from enmapbox.qgispluginsupport.qps.models import TreeNode
-from enmapbox.qgispluginsupport.qps.speclib.gui.spectrallibraryplotwidget import SpectralProfilePlotModel
-from enmapbox.qgispluginsupport.qps.utils import SpatialPoint, SpatialExtent, findParent
 from qgis.PyQt.QtCore import Qt, QObject, QPoint, QModelIndex
 from qgis.PyQt.QtGui import QIcon
 from qgis.PyQt.QtWidgets import QComboBox
@@ -31,6 +13,23 @@ from qgis.PyQt.QtWidgets import QMenu, QWidgetAction, QApplication, QAction
 from qgis.core import QgsWkbTypes, QgsPointXY, QgsRasterLayer, QgsMapLayerProxyModel, QgsProject, QgsLayerTree, \
     QgsVectorLayer, QgsLayerTreeNode, QgsMapLayer, QgsLayerTreeLayer, QgsLayerTreeGroup
 from qgis.gui import QgsMapCanvas, QgisInterface
+
+from enmapbox.gui.contextmenus import EnMAPBoxAbstractContextMenuProvider
+from enmapbox.gui.datasources.datasources import DataSource, RasterDataSource, VectorDataSource, ModelDataSource
+from enmapbox.gui.datasources.datasourcesets import DataSourceSet
+from enmapbox.gui.datasources.manager import DataSourceManager, DataSourceManagerTreeView
+from enmapbox.gui.datasources.metadata import RasterBandTreeNode
+from enmapbox.gui.dataviews.dockmanager import DockTreeNode, MapDockTreeNode, DockManagerLayerTreeModelMenuProvider, \
+    DockTreeView, LayerTreeNode, SpeclibProfileVisualizationGroupNode
+from enmapbox.gui.dataviews.docks import Dock
+from enmapbox.gui.dataviews.mapdock import MapDock
+from enmapbox.gui.mapcanvas import MapCanvas, CanvasLink
+from enmapbox.qgispluginsupport.qps.crosshair.crosshair import CrosshairDialog
+from enmapbox.qgispluginsupport.qps.layerproperties import showLayerPropertiesDialog
+from enmapbox.qgispluginsupport.qps.models import TreeNode
+from enmapbox.qgispluginsupport.qps.speclib.core import is_spectral_library
+from enmapbox.qgispluginsupport.qps.speclib.gui.spectrallibraryplotwidget import SpectralProfilePlotModel
+from enmapbox.qgispluginsupport.qps.utils import SpatialPoint, SpatialExtent, findParent
 
 logger = logging.getLogger(__name__)
 
@@ -426,11 +425,11 @@ class EnMAPBoxContextMenuProvider(EnMAPBoxAbstractContextMenuProvider):
                     else:
                         sub.setEnabled(False)
                 project = self.enmapBox().project()
-                a = menu.addAction('Open Spectral Library Viewer')
+                a = menu.addAction('Open in Spectral Library Viewer')
                 a.triggered.connect(
                     lambda *args, s=node: treeView.openInSpeclibEditor(node.asMapLayer(project=project)))
 
-                a = menu.addAction('Open Attribute Table')
+                a = menu.addAction('Open in Attribute Table')
                 a.triggered.connect(lambda *args, s=node: treeView.openInAttributeEditor(s.asMapLayer(project=project)))
 
                 a = menu.addAction('Open in QGIS')
@@ -601,13 +600,21 @@ class EnMAPBoxContextMenuProvider(EnMAPBoxAbstractContextMenuProvider):
             if isinstance(lyr, QgsVectorLayer):
                 action = menu.addAction('Open Attribute Table')
                 action.setToolTip('Opens the layer attribute table')
-                action.triggered.connect(lambda *args, _lyr=lyr: enmapbox.createDock(AttributeTableDock, layer=_lyr))
+                action.triggered.connect(
+                    lambda *args, _lyr=lyr: enmapbox.createAttributeTableDock(layer=_lyr)
+                )
 
                 if not isinstance(node, SpeclibProfileVisualizationGroupNode):
                     action = menu.addAction('Open Spectral Library Viewer')
-                    action.setToolTip('Opens the vector layer in a spectral library view')
-                    action.triggered.connect(
-                        lambda *args, _lyr=lyr: enmapbox.createDock(SpectralLibraryDock, speclib=_lyr))
+                    if is_spectral_library(lyr):
+                        action.setToolTip('Opens the vector layer in a spectral library view')
+                        action.triggered.connect(
+                            lambda *args, _lyr=lyr: enmapbox.createSpectralLibraryDock(speclib=_lyr))
+                    else:
+                        action.setEnabled(False)
+                        action.setToolTip('Opens the vector layer in a spectral library view. <br>'
+                                          '<span style="color:red">This layer does not contain any '
+                                          'spectral profile fields</span>')
 
             action = menu.addAction('Layer properties')
             action.setToolTip('Set layer properties')
