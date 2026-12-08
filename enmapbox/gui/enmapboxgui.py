@@ -1786,7 +1786,7 @@ class EnMAPBox(QgisInterface):
         # if no connection exists between sources and destination, create a new dock and connection
         if len(bridge) == 0:
             # the dock is new, use it to store profiles
-            new_dock = self.createDock(SpectralLibraryDock)
+            new_dock = self.createSpectralLibraryDock(create_default_speclib=True)
             sl = new_dock.defaultSpeclib()
             if isinstance(sl, QgsVectorLayer):
                 # create a new source - speclib connection
