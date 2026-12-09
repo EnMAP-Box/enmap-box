@@ -9,7 +9,7 @@ from scipy import stats
 from ensomap import hys
 from qgis.PyQt.QtCore import Qt
 from qgis.PyQt.QtWidgets import (
-    QVBoxLayout, QLayout, QDesktopWidget, QTabWidget, QWidget, QHBoxLayout, QGroupBox, QFrame, QLabel, QLineEdit,
+    QVBoxLayout, QLayout, QTabWidget, QWidget, QHBoxLayout, QGroupBox, QFrame, QLabel, QLineEdit,
     QToolButton, QPushButton, QCheckBox, QRadioButton, QProgressBar, QListWidget, QTableWidget, QSpinBox, QButtonGroup,
     QTableWidgetItem
 )
@@ -64,7 +64,7 @@ class WIDGET:
 
     def center(self):
         qr = self.parent.frameGeometry()
-        cp = QDesktopWidget().availableGeometry().center()
+        cp = self.screen().availableGeometry().center()
         qr.moveCenter(cp)
         self.parent.move(qr.topLeft())
 
