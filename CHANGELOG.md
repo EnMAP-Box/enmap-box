@@ -1,13 +1,18 @@
 # CHANGELOG
 
-## Version 4.0.0 (n/a)
+## Version 4.0.0 (2026-12-10)
 
-This release was tested under QGIS 3.44 (LTR) and 4.4 (latest release).
+This release was tested under QGIS 4.4 (latest release).
 
 * converted EnMAP-Box to QGIS 4 and Qt 6 API
 * improved support for raster datasets with spectral information
 
 ### New Features
+* Add "visualize layer profile" shortcuts [#1534](https://github.com/EnMAP-Box/enmap-box/issues/1534)
+* Suggestions to revise conda environment files [#1473](https://github.com/EnMAP-Box/enmap-box/issues/1473)
+* Open spectral profile views by drag 'n drop of speclibs [#1501](https://github.com/EnMAP-Box/enmap-box/issues/1501)
+* Increase spectral profile editor widget size [#1509](https://github.com/EnMAP-Box/enmap-box/issues/1509)
+* add Spectral Surface Plotting tool [#1561](https://github.com/EnMAP-Box/enmap-box/issues/1561)
 * EnMAP-Box Settings dialog [#72](https://github.com/EnMAP-Box/enmap-box/issues/72)
 * Remove deprecated WidgetWrapper class [#796](https://github.com/EnMAP-Box/enmap-box/issues/796)
 * [Import EnMAP L2A product] support product stored in ZIP file [#842](https://github.com/EnMAP-Box/enmap-box/issues/842)
@@ -31,13 +36,18 @@ This release was tested under QGIS 3.44 (LTR) and 4.4 (latest release).
 * Raster Timeseries Match-up Tool [M 4.5] [#1520](https://github.com/EnMAP-Box/enmap-box/issues/1520)
 * Add band slider to Multisource Multiband Color renderer [#1565](https://github.com/EnMAP-Box/enmap-box/issues/1565)
 * [Spectral Surface Plotting] support data from Image Collection, data filtering and scale factors [#1572](https://github.com/EnMAP-Box/enmap-box/issues/1572)
+* enhancements spectral_data expression function [#1586](https://github.com/EnMAP-Box/enmap-box/issues/1586)
+* [View Area] dropping a vector layer without geometry should open the Attribute Table [#1591](https://github.com/EnMAP-Box/enmap-box/issues/1591)
 * add import algorithm for IPERLITE L1C product [#1592](https://github.com/EnMAP-Box/enmap-box/issues/1592)
 ### Fixed Bugs
-<details><summary>Show all (49)</summary>
+<details><summary>Show all (65)</summary>
 
 * Invalid STAC outputs [#853](https://github.com/EnMAP-Box/enmap-box/issues/853)
+* RuntimeError: ...\observation.tif: No such file or directory [#1091](https://github.com/EnMAP-Box/enmap-box/issues/1091)
+* ProfileAnalyticsApp causes Segfaults [#1364](https://github.com/EnMAP-Box/enmap-box/issues/1364)
 * [Profile Analytics] AttributeError: 'QgsFileWidget' object has no attribute 'dialog' [#1376](https://github.com/EnMAP-Box/enmap-box/issues/1376)
 * Duplicate entries in conda environment files. [#1378](https://github.com/EnMAP-Box/enmap-box/issues/1378)
+* EnMAP-Box 3.17.1 - colorama package is missing [#1381](https://github.com/EnMAP-Box/enmap-box/issues/1381)
 * EnMAP-Box does not open ENVI .bsq files [#1382](https://github.com/EnMAP-Box/enmap-box/issues/1382)
 * [Classification workflow (deprecated)] ImportError: cannot import name 'EnviSpectralLibraryIO' from 'enmapbox.qgispluginsupport.qps.speclib.io.envi' [#1384](https://github.com/EnMAP-Box/enmap-box/issues/1384)
 * Scikit-learn 1.8 'CatBoostRegressor' object has no attribute '__sklearn_tags__'. [#1388](https://github.com/EnMAP-Box/enmap-box/issues/1388)
@@ -50,6 +60,7 @@ This release was tested under QGIS 3.44 (LTR) and 4.4 (latest release).
 * Show datasource tooltip [#1434](https://github.com/EnMAP-Box/enmap-box/issues/1434)
 * [Raster Layer Styling] stretching range not correctly initialized [#1435](https://github.com/EnMAP-Box/enmap-box/issues/1435)
 * Map Linking on center [#1436](https://github.com/EnMAP-Box/enmap-box/issues/1436)
+* No module named 'PyQt5.QtWebKitWidgets' [#1444](https://github.com/EnMAP-Box/enmap-box/issues/1444)
 * Spectral Library Viewer: Unable to show raster layer bands, layer not set [#1446](https://github.com/EnMAP-Box/enmap-box/issues/1446)
 * Importing enpt leads to Fatal Python error: Segmentation fault [#1447](https://github.com/EnMAP-Box/enmap-box/issues/1447)
 * BatchDialog error [#1450](https://github.com/EnMAP-Box/enmap-box/issues/1450)
@@ -63,29 +74,40 @@ This release was tested under QGIS 3.44 (LTR) and 4.4 (latest release).
 * RasterLayerStyling Panel changes color stretch without being (t)asked for [#1494](https://github.com/EnMAP-Box/enmap-box/issues/1494)
 * Spectral Index Explorer - Memory Overload [#1499](https://github.com/EnMAP-Box/enmap-box/issues/1499)
 * [Land Cover Change Statistics] layers not selectable [#1512](https://github.com/EnMAP-Box/enmap-box/issues/1512)
+* [Spectral Profile Sources] removed sources are still visible [#1517](https://github.com/EnMAP-Box/enmap-box/issues/1517)
 * EnMAP-Box "Light" is broken [#1518](https://github.com/EnMAP-Box/enmap-box/issues/1518)
 * NameError: name 'qgisMainApp' is not defined [#1541](https://github.com/EnMAP-Box/enmap-box/issues/1541)
 * [MultiSourceMultiBandColorRenderer] min-max parameters are not updating correctly [#1553](https://github.com/EnMAP-Box/enmap-box/issues/1553)
 * AttributeError: 'QgsRasterLayer' object has no attribute 'geometryType' in drag 'n drop [#1562](https://github.com/EnMAP-Box/enmap-box/issues/1562)
+* [map view cross hair style] size option not working correctly [#1574](https://github.com/EnMAP-Box/enmap-box/issues/1574)
+* [map view cross hair style] gap option not working correctly [#1575](https://github.com/EnMAP-Box/enmap-box/issues/1575)
 * [Spectral View] import spectral profiles gives error [#1577](https://github.com/EnMAP-Box/enmap-box/issues/1577)
 * [Spectral view] add profiles menu not showing [#1578](https://github.com/EnMAP-Box/enmap-box/issues/1578)
 * [Processing Toolbox] not working [#1579](https://github.com/EnMAP-Box/enmap-box/issues/1579)
 * [Spectral Profile Sources] list of target speclibs not visible [#1581](https://github.com/EnMAP-Box/enmap-box/issues/1581)
+* [Text View] Save As not working correctly [#1582](https://github.com/EnMAP-Box/enmap-box/issues/1582)
 * [Text View] missing title bar [#1583](https://github.com/EnMAP-Box/enmap-box/issues/1583)
 * [Cursor Location Values] changing CRS crashes Python [#1584](https://github.com/EnMAP-Box/enmap-box/issues/1584)
+* [Cursor Location Values] point feature values are not shown [#1585](https://github.com/EnMAP-Box/enmap-box/issues/1585)
 * context menu not working [#1588](https://github.com/EnMAP-Box/enmap-box/issues/1588)
 * deselect seleted features tool button not working [#1589](https://github.com/EnMAP-Box/enmap-box/issues/1589)
 * draw new feature not working [#1590](https://github.com/EnMAP-Box/enmap-box/issues/1590)
+* [processing] missing parameters and RuntimeError: wrapped C/C++ object of type [...] has been deleted [#1599](https://github.com/EnMAP-Box/enmap-box/issues/1599)
 * [Add subdatasets] TypeError: argument should be a str or an os.PathLike object where __fspath__ returns a str, not 'QgsProviderSublayerDetails' [#1600](https://github.com/EnMAP-Box/enmap-box/issues/1600)
 * [Map View] adding point features in shapefile not working [#1602](https://github.com/EnMAP-Box/enmap-box/issues/1602)
 * [EnPT] gives ModuleNotFoundError: No module named 'processing.gui.AlgorithmDialog' [#1603](https://github.com/EnMAP-Box/enmap-box/issues/1603)
 * [EnSoMAP] gives ModuleNotFoundError: No module named 'PyQt6.Qt' [#1604](https://github.com/EnMAP-Box/enmap-box/issues/1604)
+* [Spectral View] default speclib in created but not used [#1607](https://github.com/EnMAP-Box/enmap-box/issues/1607)
+* [Spectral View] profile styling not working correctly [#1608](https://github.com/EnMAP-Box/enmap-box/issues/1608)
 * [Spectral View] clear profile selection not working correctly [#1609](https://github.com/EnMAP-Box/enmap-box/issues/1609)
 * [Map View] ImportError: cannot import name 'MapDock' from 'enmapbox.gui.dataviews.docks' [#1611](https://github.com/EnMAP-Box/enmap-box/issues/1611)
 * [Spectral Processing] running algorithms multiple times can lead to execution failed error [#1615](https://github.com/EnMAP-Box/enmap-box/issues/1615)
 * [Spectral Processing] restored output names are incorrectly [#1617](https://github.com/EnMAP-Box/enmap-box/issues/1617)
+* [Spectral Processing] raster math algo not working (no data sources visible) [#1618](https://github.com/EnMAP-Box/enmap-box/issues/1618)
+* [Map View] select features by polygon not working [#1621](https://github.com/EnMAP-Box/enmap-box/issues/1621)
+* [Data Views] singleband pseudocolor rendering not working [#1631](https://github.com/EnMAP-Box/enmap-box/issues/1631)
+* [Layer Properties] predefined band combination combobox is empty [#1633](https://github.com/EnMAP-Box/enmap-box/issues/1633)
 </details>
-
 
 ## Version 3.17.9 (2026-09-02)
 
