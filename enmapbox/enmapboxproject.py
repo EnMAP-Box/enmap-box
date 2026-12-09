@@ -57,7 +57,10 @@ class EnMAPBoxProject(QgsProject):
             return
         if layer in self.mLayerRefs:
             for (signal, conn) in self.mLayerConnections.get(layer.id(), []):
-                signal.disconnect(conn)
+                try:
+                    signal.disconnect(conn)
+                except TypeError:
+                    pass
             self.mLayerRefs.remove(layer)
 
     def addMapLayers(self, mapLayers: QgsMapLayer, *args, **kwargs) -> List[QgsMapLayer]:

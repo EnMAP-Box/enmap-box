@@ -31,6 +31,10 @@ import sys
 import numpy as np
 # ensure to call QGIS before PyQtGraph
 import pyqtgraph as pg
+from qgis.PyQt import QtCore
+from qgis.PyQt.QtGui import QColor
+from qgis.PyQt.QtWidgets import QDialog, QFileDialog, QMessageBox, QTableWidgetItem, QHeaderView, QApplication
+from qgis.gui import QgsMapLayerComboBox
 from scipy.interpolate import interp1d
 from scipy.stats import norm, uniform
 
@@ -40,10 +44,6 @@ from enmapbox.gui.utils import loadUi
 from enmapboxprocessing.rasterreader import RasterReader
 from lmuvegetationapps import APP_DIR
 from lmuvegetationapps.Resources.Spec2Sensor.Spec2Sensor_core import Spec2Sensor, BuildTrueSRF, BuildGenericSRF
-from qgis.PyQt import QtCore
-from qgis.PyQt.QtGui import QColor
-from qgis.PyQt.QtWidgets import QDialog, QFileDialog, QMessageBox, QTableWidgetItem, QHeaderView, QApplication
-from qgis.gui import QgsMapLayerComboBox
 
 pathUI_LUT = os.path.join(APP_DIR, 'Resources/UserInterfaces/CreateLUT.ui')
 pathUI2_prgbar = os.path.join(APP_DIR, 'Resources/UserInterfaces/ProgressBar.ui')
@@ -103,7 +103,7 @@ class Filter(QtCore.QObject):
     def eventFilter(self, widget, event):
         # If the event filter is a "Focus Out" event, then call the Method "assert_inputs_plots"
         # to update GUI and variables
-        if event.type() == QtCore.QEvent.FocusOut:
+        if event.type() == QtCore.QEvent.Type.FocusOut:
             self.lut.assert_inputs_plot(widget=widget)
 
         return False  # Do not bother about other events
@@ -614,8 +614,8 @@ class LUT:
 
         # Check if the LOP and Canopy_arch_model are known and set in the GUI accordingly
         if (
-                (lop in ["prospectPro", "prospectD", "prospect5B", "prospect5", "prospect4"])
-                and (canopy_arch in ["None", "sail", "inform"])  # noqa
+            (lop in ["prospectPro", "prospectD", "prospect5B", "prospect5", "prospect4"])
+            and (canopy_arch in ["None", "sail", "inform"])  # noqa
         ):
             self.select_model(lop=lop, canopy_arch=canopy_arch)
             if lop == 'prospectPro':
@@ -891,30 +891,30 @@ class LUT:
 
             elif len(self.dict_vals[self.para_list[0][i]]) > 3:  # gauss distribution, out of range?
                 if (
-                        self.dict_vals[self.para_list[0][i]][2] > self.dict_vals[self.para_list[0][i]][1]
-                        or self.dict_vals[self.para_list[0][i]][2] < self.dict_vals[self.para_list[0][i]][0]  # noqa
+                    self.dict_vals[self.para_list[0][i]][2] > self.dict_vals[self.para_list[0][i]][1]
+                    or self.dict_vals[self.para_list[0][i]][2] < self.dict_vals[self.para_list[0][i]][0]  # noqa
                 ):
                     self.abort(message='Parameter %s: mean value must lie between min and max' % self.para_list[0][i])
                     return False
                 elif (
-                        self.dict_vals[self.para_list[0][i]][0] < self.dict_boundaries[key][0]
-                        or self.dict_vals[self.para_list[0][i]][1] > self.dict_boundaries[key][1]  # noqa
+                    self.dict_vals[self.para_list[0][i]][0] < self.dict_boundaries[key][0]
+                    or self.dict_vals[self.para_list[0][i]][1] > self.dict_boundaries[key][1]  # noqa
                 ):
                     self.abort(message='Parameter %s: min / max out of allowed range!' % self.para_list[0][i])
                     return False
 
             elif len(self.dict_vals[self.para_list[0][i]]) > 1:  # uniform distribution, out of range?
                 if (
-                        self.dict_vals[self.para_list[0][i]][0] < self.dict_boundaries[key][0]
-                        or self.dict_vals[self.para_list[0][i]][1] > self.dict_boundaries[key][1]  # noqa
+                    self.dict_vals[self.para_list[0][i]][0] < self.dict_boundaries[key][0]
+                    or self.dict_vals[self.para_list[0][i]][1] > self.dict_boundaries[key][1]  # noqa
                 ):
                     self.abort(message='Parameter %s: min / max out of allowed range!' % self.para_list[0][i])
                     return False
 
             elif len(self.dict_vals[self.para_list[0][i]]) > 0:  # fixed value our of range?
                 if (
-                        self.dict_vals[self.para_list[0][i]][0] < self.dict_boundaries[key][0]
-                        or self.dict_vals[self.para_list[0][i]][0] > self.dict_boundaries[key][1]  # noqa
+                    self.dict_vals[self.para_list[0][i]][0] < self.dict_boundaries[key][0]
+                    or self.dict_vals[self.para_list[0][i]][0] > self.dict_boundaries[key][1]  # noqa
                 ):
                     self.abort(message='Parameter %s: min / max out of allowed range!' % self.para_list[0][i])
                     return False
@@ -926,30 +926,30 @@ class LUT:
 
                 elif len(self.dict_vals[self.para_list[1][i]]) > 3:  # gauss distribution, out of range?
                     if (
-                            self.dict_vals[self.para_list[1][i]][2] > self.dict_vals[self.para_list[1][i]][1]
-                            or self.dict_vals[self.para_list[1][i]][2] < self.dict_vals[self.para_list[1][i]][0]  # noqa
+                        self.dict_vals[self.para_list[1][i]][2] > self.dict_vals[self.para_list[1][i]][1]
+                        or self.dict_vals[self.para_list[1][i]][2] < self.dict_vals[self.para_list[1][i]][0]  # noqa
                     ):
                         self.abort(
                             message='Parameter %s: mean value must lie between min and max' % self.para_list[1][i])
                         return False
                     elif (
-                            self.dict_vals[self.para_list[1][i]][0] < self.dict_boundaries[key][0]
-                            or self.dict_vals[self.para_list[1][i]][1] > self.dict_boundaries[key][1]  # noqa
+                        self.dict_vals[self.para_list[1][i]][0] < self.dict_boundaries[key][0]
+                        or self.dict_vals[self.para_list[1][i]][1] > self.dict_boundaries[key][1]  # noqa
                     ):
                         self.abort(message='Parameter %s: min / max out of allowed range!' % self.para_list[1][i])
                         return False
 
                 elif len(self.dict_vals[self.para_list[1][i]]) > 1:  # uniform distribution, out of range?
                     if (
-                            self.dict_vals[self.para_list[1][i]][0] < self.dict_boundaries[key][0]
-                            or self.dict_vals[self.para_list[1][i]][1] > self.dict_boundaries[key][1]  # noqa
+                        self.dict_vals[self.para_list[1][i]][0] < self.dict_boundaries[key][0]
+                        or self.dict_vals[self.para_list[1][i]][1] > self.dict_boundaries[key][1]  # noqa
                     ):
                         self.abort(message='Parameter %s: min / max out of allowed range!' % self.para_list[1][i])
                         return False
                 elif len(self.dict_vals[self.para_list[1][i]]) > 0:  # fixed value our of range?
                     if (
-                            self.dict_vals[self.para_list[1][i]][0] < self.dict_boundaries[key][0]
-                            or self.dict_vals[self.para_list[1][i]][0] > self.dict_boundaries[key][1]  # noqa
+                        self.dict_vals[self.para_list[1][i]][0] < self.dict_boundaries[key][0]
+                        or self.dict_vals[self.para_list[1][i]][0] > self.dict_boundaries[key][1]  # noqa
                     ):
                         self.abort(message='Parameter %s: min / max out of allowed range!' % self.para_list[1][i])
                         return False

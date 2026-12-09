@@ -425,7 +425,9 @@ class EnMAPBoxContextMenuProvider(EnMAPBoxAbstractContextMenuProvider):
                     else:
                         sub.setEnabled(False)
                 project = self.enmapBox().project()
+
                 a = menu.addAction('Open in Spectral Library Viewer')
+                a.setEnabled(node.isSpectralLibrary())
                 a.triggered.connect(
                     lambda *args, s=node: treeView.openInSpeclibEditor(node.asMapLayer(project=project)))
 
