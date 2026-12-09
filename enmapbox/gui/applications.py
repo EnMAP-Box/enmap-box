@@ -26,20 +26,22 @@ import site
 import sys
 import traceback
 import typing
+import warnings
 from pathlib import Path
 from typing import Optional, List, OrderedDict, Union, Dict
 
-from enmapbox import messageLog
-from enmapbox.algorithmprovider import EnMAPBoxProcessingProvider
-from enmapbox.gui.contextmenuprovider import EnMAPBoxContextMenuProvider
-from enmapbox.gui.contextmenus import EnMAPBoxContextMenuRegistry
-from enmapbox.gui.enmapboxgui import EnMAPBox
 from qgis.PyQt.QtCore import QObject, pyqtSignal
 from qgis.PyQt.QtGui import QIcon
 from qgis.PyQt.QtWidgets import QAction, QMenu
 from qgis.PyQt.QtXml import QDomDocument, QDomElement
 from qgis.core import QgsProcessingAlgorithm
 from qgis.gui import QgisInterface
+
+from enmapbox import messageLog
+from enmapbox.algorithmprovider import EnMAPBoxProcessingProvider
+from enmapbox.gui.contextmenuprovider import EnMAPBoxContextMenuProvider
+from enmapbox.gui.contextmenus import EnMAPBoxContextMenuRegistry
+from enmapbox.gui.enmapboxgui import EnMAPBox
 
 DEBUG = False  # set this on True to not hide external-app errors
 
@@ -72,9 +74,9 @@ class EnMAPBoxApplication(QObject):
     sigFileCreated = pyqtSignal(str)
 
     def __init__(
-            self,
-            enmapBox=Optional[EnMAPBox],  # make it optional to allow QGIS stand-alone apps like GEE TSE
-            parent=None
+        self,
+        enmapBox=Optional[EnMAPBox],  # make it optional to allow QGIS stand-alone apps like GEE TSE
+        parent=None
     ):
         super(EnMAPBoxApplication, self).__init__(parent)
         self.enmapbox: EnMAPBox = enmapBox
@@ -423,6 +425,11 @@ class ApplicationRegistry(QObject):
                 print('{} sec.'.format(dt.total_seconds()))
                 return foundValidApps
 
+            except ModuleNotFoundError as ex:
+                info = f'Unable to load EnMAPBoxApplication "{basename}": {ex}'
+                self.mAppInitializationMessages[basename] = info
+                warnings.warn(info)
+                return False
             except Exception as ex:
                 exc_type, exc_value, exc_traceback = sys.exc_info()
                 tbLines = traceback.format_tb(exc_traceback)
