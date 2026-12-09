@@ -1286,7 +1286,12 @@ class EnMAPBox(QgisInterface):
         self.ui.spectralProfileSourcePanel.spectralProfileBridge().setProject(self.project())
         self.sigMapCanvasKeyPressed.connect(self.onMapCanvasKeyPressed)
 
-        self.ui.processingPanel = self.addPanel(area, ProcessingToolboxDockWidget(), False)
+        show_provider_actions = Qgis.versionInt() >= 40400
+        self.ui.processingPanel = self.addPanel(
+            area,
+            ProcessingToolboxDockWidget(show_provider_actions=show_provider_actions),
+            False
+        )
 
         self.ui.resizeDocks([self.ui.dataSourcePanel, self.ui.dockPanel, self.ui.spectralProfileSourcePanel],
                             [40, 50, 10], Qt.Orientation.Vertical)
@@ -1967,6 +1972,8 @@ class EnMAPBox(QgisInterface):
                 info.append('<p>')
                 if v is False:
                     info.append(r'"{}" did not return any EnMAPBoxApplication\n'.format(v))
+                elif isinstance(v, Exception):
+                    info.append('<code>{}</code>'.format(str(v).replace('\n', '<br />\n')))
                 elif isinstance(v, str):
                     info.append('<code>{}</code>'.format(v.replace('\n', '<br />\n')))
                 info.append('</p>')
