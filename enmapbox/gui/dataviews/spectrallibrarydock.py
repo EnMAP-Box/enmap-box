@@ -24,7 +24,16 @@ class SpectralLibraryDock(Dock):
     def __init__(self, *args,
                  speclib: Optional[QgsVectorLayer] = None,
                  project: Optional[QgsProject] = None,
+                 create_default_speclib: bool = False,
                  **kwds):
+        """
+        A Dock to show SpectralProfiles
+        :param args:
+        :param speclib: vector layer with spectral profile fields
+        :param project: the project to contain QgsMapLayer
+        :param create_default_speclib: False, set True to create a default in-memory speclib
+        :param kwds:
+        """
         super(SpectralLibraryDock, self).__init__(*args, **kwds)
         # self.setAcceptDrops(True)
         self.mSpeclibWidget: SpectralLibraryWidget = SpectralLibraryWidget(speclib=speclib,
@@ -48,6 +57,8 @@ class SpectralLibraryDock(Dock):
         self.mDefaultSpeclibId: str = ''
         if isinstance(speclib, QgsVectorLayer):
             self.mDefaultSpeclibId = speclib.id()
+        elif create_default_speclib:
+            self.createDefaultSpeclib()
 
     def onSpeclibDragEnterEvent(self, event: QDragEnterEvent):
         # print(event.mimeData().formats())

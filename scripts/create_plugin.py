@@ -25,6 +25,7 @@ import io
 import os
 import re
 import shutil
+import site
 import sys
 import textwrap
 import warnings
@@ -34,13 +35,11 @@ from typing import Union, Optional, Iterator, Pattern
 
 import docutils.core
 import markdown
-
-import enmapbox
-from enmapbox import DIR_REPO
-from enmapbox.qgispluginsupport.qps.make.deploy import QGISMetadataFileWriter, userProfileManager
-from enmapbox.qgispluginsupport.qps.utils import zipdir
 from qgis.core import QgsFileUtils, QgsUserProfile, QgsUserProfileManager
 from qgis.testing import start_app
+
+DIR_REPO = Path(__file__).parents[1].resolve()
+site.addsitedir(str(DIR_REPO))
 
 app = start_app()
 # consider default Git location on Windows systems to avoid creating a Start-Up Script
@@ -129,6 +128,9 @@ def create_enmapbox_plugin(include_testdata: bool = False,
     DIR_DEPLOY_LOCAL = DIR_REPO / 'deploy'
     DIR_QGIS_USERPROFILE: Path = None
 
+    import enmapbox
+    from enmapbox.qgispluginsupport.qps.make.deploy import QGISMetadataFileWriter, userProfileManager
+
     if copy_to_profile:
         profileManager: QgsUserProfileManager = userProfileManager()
         if len(profileManager.allProfiles()) == 0:
@@ -139,7 +141,8 @@ def create_enmapbox_plugin(include_testdata: bool = False,
         else:
             profileName = profileManager.defaultProfileName()
         if not profileManager.profileExists(profileName):
-            raise ValueError(f'QGIS profile "{profileName}" does not exist in {profileManager.allProfiles()}')
+            raise ValueError(f'QGIS profile "{profileName}" does not exist in {profileManager.allProfiles()}'
+                             f'\nCreate with "qgis --profile <profile_name>" first.')
 
         profileManager.setActiveUserProfile(profileName)
         profile: QgsUserProfile = profileManager.userProfile()
@@ -295,6 +298,7 @@ def create_enmapbox_plugin(include_testdata: bool = False,
     # Create a zip
     if create_zip:
         print('Create zipfile...')
+        from enmapbox.qgispluginsupport.qps.utils import zipdir
         zipdir(PLUGIN_DIR, PLUGIN_ZIP)
         pluginSize: int = os.stat(PLUGIN_ZIP).st_size
 

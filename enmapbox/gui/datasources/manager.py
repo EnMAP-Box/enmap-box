@@ -9,14 +9,6 @@ from pathlib import Path
 from typing import Any, Dict, List, Union, Optional
 
 import numpy as np
-
-from enmapbox.gui.datasources.datasourcesets import DataSourceSet, FileDataSourceSet, ModelDataSourceSet, \
-    RasterDataSourceSet, VectorDataSourceSet
-from enmapbox.gui.utils import enmapboxUiPath
-from enmapbox.qgispluginsupport.qps.layerproperties import defaultRasterRenderer
-from enmapbox.qgispluginsupport.qps.models import PyObjectTreeNode, TreeModel, TreeNode, TreeView
-from enmapbox.qgispluginsupport.qps.utils import bandClosestToWavelength, defaultBands, loadUi
-from enmapbox.qgispluginsupport.qps.utils import stringToByteArray
 from qgis.PyQt.QtCore import pyqtSignal, QAbstractItemModel, QItemSelectionModel, QMimeData, \
     QModelIndex, QSortFilterProxyModel, Qt, QTimer, QUrl
 from qgis.PyQt.QtGui import QContextMenuEvent, QDesktopServices
@@ -27,6 +19,14 @@ from qgis.core import Qgis, QgsDataItem, QgsLayerItem, QgsLayerTreeGroup, QgsLay
     QgsRasterLayer, QgsRasterRenderer, QgsVectorLayer, QgsMapLayerType, QgsIconUtils, QgsLayerDefinition
 from qgis.core import QgsProviderRegistry
 from qgis.gui import QgisInterface, QgsDockWidget, QgsMapCanvas
+
+from enmapbox.gui.datasources.datasourcesets import DataSourceSet, FileDataSourceSet, ModelDataSourceSet, \
+    RasterDataSourceSet, VectorDataSourceSet
+from enmapbox.gui.utils import enmapboxUiPath
+from enmapbox.qgispluginsupport.qps.layerproperties import defaultRasterRenderer
+from enmapbox.qgispluginsupport.qps.models import PyObjectTreeNode, TreeModel, TreeNode, TreeView
+from enmapbox.qgispluginsupport.qps.utils import bandClosestToWavelength, defaultBands, loadUi
+from enmapbox.qgispluginsupport.qps.utils import stringToByteArray
 from .datasources import DataSource, FileDataSource, LayerItem, ModelDataSource, RasterDataSource, SpatialDataSource, \
     VectorDataSource, VectorTileDataSource
 from .metadata import RasterBandTreeNode
@@ -647,18 +647,15 @@ class DataSourceManagerTreeView(TreeView):
 
         """
         from enmapbox.gui.enmapboxgui import EnMAPBox
-        from ..dataviews.spectrallibrarydock import SpectralLibraryDock
-
         emb = self.enmapboxInstance()
         if isinstance(emb, EnMAPBox):
-            emb.createDock(SpectralLibraryDock, speclib=speclib)
+            emb.createSpectralLibraryDock(speclib=speclib)
 
     def openInAttributeEditor(self, vectorLayer: QgsVectorLayer):
-        from ..dataviews.attributetabledock import AttributeTableDock
         from enmapbox.gui.enmapboxgui import EnMAPBox
         emb = self.enmapboxInstance()
         if isinstance(emb, EnMAPBox) and isinstance(vectorLayer, QgsVectorLayer):
-            emb.dockManager().createDock(AttributeTableDock, layer=vectorLayer)
+            emb.createAttributeTableDock(vectorLayer)
 
 
 class DataSourceManagerPanelUI(QgsDockWidget):

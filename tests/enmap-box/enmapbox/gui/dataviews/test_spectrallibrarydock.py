@@ -11,6 +11,8 @@ from enmapbox.gui.dataviews.dockmanager import DockTreeView, DockManager, DockMa
     createDockTreeNode
 from enmapbox.gui.dataviews.mimedatadock import MimeDataDock
 from enmapbox.gui.dataviews.spectrallibrarydock import SpectralLibraryDock
+from enmapbox.gui.enmapboxgui import EnMAPBox
+from enmapbox.qgispluginsupport.qps.speclib.core import is_spectral_library
 from enmapbox.qgispluginsupport.qps.speclib.gui.spectrallibrarywidget import SpectralLibraryWidget
 from enmapbox.testing import start_app, TestCase, TestObjects
 
@@ -74,6 +76,31 @@ class SpectralLibraryDockTestCases(TestCase):
         slw = node.speclibWidget()
         slw.plotModel()
         self.assertIsInstance(slw, SpectralLibraryWidget)
+
+    def test_from_enmapbox(self):
+        box = EnMAPBox()
+
+        vl1 = TestObjects.createVectorLayer(name='layer1')
+        sl1 = TestObjects.createSpectralLibrary(name='speclib1')
+
+        dock = box.createSpectralLibraryDock(speclib=sl1)
+        self.assertIsInstance(dock, SpectralLibraryDock)
+        self.assertEqual(dock.defaultSpeclib(), sl1)
+
+        dock = box.createSpectralLibraryDock(speclib=vl1)
+        self.assertIsInstance(dock, SpectralLibraryDock)
+        self.assertTrue(dock.defaultSpeclib() is None)
+
+        dock = box.createSpectralLibraryDock()
+        self.assertIsInstance(dock, SpectralLibraryDock)
+        self.assertTrue(dock.defaultSpeclib() is None)
+
+        dock = box.createSpectralLibraryDock(create_default_speclib=True)
+        self.assertIsInstance(dock, SpectralLibraryDock)
+        self.assertTrue(is_spectral_library(dock.defaultSpeclib()))
+
+        self.showGui(box.ui)
+        box.close()
 
 
 if __name__ == '__main__':

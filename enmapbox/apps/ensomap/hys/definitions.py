@@ -7,7 +7,6 @@ import os
 import time
 
 import numpy as np
-
 from qgis.PyQt.QtGui import QFont
 from qgis.PyQt.QtWidgets import QMessageBox, QFileDialog, QWidget, QVBoxLayout, QHBoxLayout, QPushButton, QTextEdit
 
@@ -85,6 +84,7 @@ class displayText(QWidget):
         cp = self.screen().availableGeometry().center()
         qr.moveCenter(cp)
         self.move(qr.topLeft())
+
 
 def coord2pts(xpos, ypos, map_info, dim, wsize, option=False):
     if option:
