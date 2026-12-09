@@ -2,10 +2,11 @@ import datetime
 import json
 import os
 import re
-import requests
-import yaml
 from pathlib import Path
 from typing import Dict, List
+
+import requests
+import yaml
 
 REPO_ROOT = Path(__file__).parents[1]
 DIR_TMP = REPO_ROOT / 'tmp'
@@ -23,7 +24,7 @@ DEPENDENCIES = {
     # define dependencies as: [<conda package name> | {<'conda'|'pip'>:<package name>, ...}, ...]
     # light = minimum requirements
     'base': ['qgis>=4.2',
-             'python>=3.12',
+             'python>=3.13',
              'pip',
              'scikit-learn>=1.4',
              'skops',
