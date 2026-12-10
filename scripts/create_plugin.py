@@ -182,14 +182,15 @@ def create_enmapbox_plugin(include_testdata: bool = False,
     PLUGIN_DIR = DIR_DEPLOY_LOCAL / 'enmapboxplugin'
     PLUGIN_ZIP = DIR_DEPLOY_LOCAL / 'enmapboxplugin.{}.zip'.format(BUILD_NAME)
 
+    print(f'\nCreate: {PLUGIN_DIR}')
+    print(f'VERSION: {BUILD_NAME}')
+    print(f'VERSION_SHA: {VERSION_SHA}\n')
+
     if PLUGIN_DIR.is_dir():
         shutil.rmtree(PLUGIN_DIR)
     os.makedirs(PLUGIN_DIR, exist_ok=True)
 
     PATH_METADATAFILE = PLUGIN_DIR / 'metadata.txt'
-
-    pathAbout = DIR_REPO / 'ABOUT.md'
-    print(pathAbout)
 
     # set QGIS Metadata file values
     MD = QGISMetadataFileWriter()
