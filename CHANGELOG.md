@@ -2,137 +2,191 @@
 
 ## Version 4.0.0 (2026-12-10)
 
-This release was tested under QGIS 4.4 (latest release).
+This release was tested under QGIS 4.2. and 4.4 (latest release).
 
-* converted EnMAP-Box to QGIS 4 and Qt 6 API
-* improved support for raster datasets with spectral information
+In a major effort, we enabled the EnMAP-Box code to run with QGIS4 and Qt6 (e.g.
+[#1146](https://github.com/EnMAP-Box/enmap-box/issues/1146),
+[#1555](https://github.com/EnMAP-Box/enmap-box/issues/1555),
+[#1485](https://github.com/EnMAP-Box/enmap-box/issues/1485),
+[#796](https://github.com/EnMAP-Box/enmap-box/issues/796)).
+The last release that runs with QGIS 3.44 is EnMAP-Box 3.17
 
 ### New Features
+
+* Improved support for raster datasets with spectral information
 * Add "visualize layer profile" shortcuts [#1534](https://github.com/EnMAP-Box/enmap-box/issues/1534)
 * Suggestions to revise conda environment files [#1473](https://github.com/EnMAP-Box/enmap-box/issues/1473)
-* Open spectral profile views by drag 'n drop of speclibs [#1501](https://github.com/EnMAP-Box/enmap-box/issues/1501)
+* Open spectral profile views by drag & drop of speclibs [#1501](https://github.com/EnMAP-Box/enmap-box/issues/1501)
 * Increase spectral profile editor widget size [#1509](https://github.com/EnMAP-Box/enmap-box/issues/1509)
-* add Spectral Surface Plotting tool [#1561](https://github.com/EnMAP-Box/enmap-box/issues/1561)
+* Add Spectral Surface Plotting tool [#1561](https://github.com/EnMAP-Box/enmap-box/issues/1561)
 * EnMAP-Box Settings dialog [#72](https://github.com/EnMAP-Box/enmap-box/issues/72)
 * Remove deprecated WidgetWrapper class [#796](https://github.com/EnMAP-Box/enmap-box/issues/796)
-* [Import EnMAP L2A product] support product stored in ZIP file [#842](https://github.com/EnMAP-Box/enmap-box/issues/842)
+* [Import EnMAP L2A product] support product stored in ZIP
+  file [#842](https://github.com/EnMAP-Box/enmap-box/issues/842)
 * Simplify EnMAP L2A import [#854](https://github.com/EnMAP-Box/enmap-box/issues/854)
-* [RasterReader] add support for none-GDAL Rasters / generic QgsRasterDataProvider support [#857](https://github.com/EnMAP-Box/enmap-box/issues/857)
-* add algorithm for selecting a raster collection from a folder [#1239](https://github.com/EnMAP-Box/enmap-box/issues/1239)
-* ImportSentinel2L2AAlgorithm fails to import Sentinel-2 SAFE zip [#1296](https://github.com/EnMAP-Box/enmap-box/issues/1296)
-* add algorithm for EnICCS - a tool for generating improved EnMAP L2A cloud and cloud shadow masks [#1324](https://github.com/EnMAP-Box/enmap-box/issues/1324)
+* [RasterReader] add support for none-GDAL Rasters / generic QgsRasterDataProvider
+  support [#857](https://github.com/EnMAP-Box/enmap-box/issues/857)
+* Add algorithm for selecting a raster collection from a
+  folder [#1239](https://github.com/EnMAP-Box/enmap-box/issues/1239)
+* ImportSentinel2L2AAlgorithm fails to import Sentinel-2 SAFE
+  zip [#1296](https://github.com/EnMAP-Box/enmap-box/issues/1296)
+* Add algorithm for EnICCS - a tool for generating improved EnMAP L2A cloud and cloud shadow
+  masks [#1324](https://github.com/EnMAP-Box/enmap-box/issues/1324)
 * [Map View] simplify the show/hide crosshair logic [#1335](https://github.com/EnMAP-Box/enmap-box/issues/1335)
 * Spectral Library Viewer - Extract Profiles from Raster [#1383](https://github.com/EnMAP-Box/enmap-box/issues/1383)
 * Scale Spectral Profiles [#1459](https://github.com/EnMAP-Box/enmap-box/issues/1459)
-* [Import USGS Spectral Library Version 7] support output sensors [#1468](https://github.com/EnMAP-Box/enmap-box/issues/1468)
-* [Import USGS Spectral Library Version 7] support library child items [#1469](https://github.com/EnMAP-Box/enmap-box/issues/1469)
+* [Import USGS Spectral Library Version 7] support output
+  sensors [#1468](https://github.com/EnMAP-Box/enmap-box/issues/1468)
+* [Import USGS Spectral Library Version 7] support library child
+  items [#1469](https://github.com/EnMAP-Box/enmap-box/issues/1469)
 * Support QgsVectorTileLayers [#1475](https://github.com/EnMAP-Box/enmap-box/issues/1475)
 * Load layer defiition files [#1481](https://github.com/EnMAP-Box/enmap-box/issues/1481)
 * Allow to select QGIS project layers [#1486](https://github.com/EnMAP-Box/enmap-box/issues/1486)
-* add algorithm for styling a vector layer using a GDAL color table [#1500](https://github.com/EnMAP-Box/enmap-box/issues/1500)
+* Add algorithm for styling a vector layer using a GDAL color
+  table [#1500](https://github.com/EnMAP-Box/enmap-box/issues/1500)
 * Add layer IDs to tooltips [#1505](https://github.com/EnMAP-Box/enmap-box/issues/1505)
-* [Spectral View] improve speclib management and profile visualization [#1506](https://github.com/EnMAP-Box/enmap-box/issues/1506)
-* [Create dataset] show warning when some/all samples are excluded because of missing values [#1515](https://github.com/EnMAP-Box/enmap-box/issues/1515)
+* [Spectral View] improve speclib management and profile
+  visualization [#1506](https://github.com/EnMAP-Box/enmap-box/issues/1506)
+* [Create dataset] show warning when some/all samples are excluded because of missing
+  values [#1515](https://github.com/EnMAP-Box/enmap-box/issues/1515)
 * Raster Timeseries Match-up Tool [M 4.5] [#1520](https://github.com/EnMAP-Box/enmap-box/issues/1520)
 * Add band slider to Multisource Multiband Color renderer [#1565](https://github.com/EnMAP-Box/enmap-box/issues/1565)
-* [Spectral Surface Plotting] support data from Image Collection, data filtering and scale factors [#1572](https://github.com/EnMAP-Box/enmap-box/issues/1572)
-* enhancements spectral_data expression function [#1586](https://github.com/EnMAP-Box/enmap-box/issues/1586)
-* [View Area] dropping a vector layer without geometry should open the Attribute Table [#1591](https://github.com/EnMAP-Box/enmap-box/issues/1591)
-* add import algorithm for IPERLITE L1C product [#1592](https://github.com/EnMAP-Box/enmap-box/issues/1592)
+* [Spectral Surface Plotting] support data from Image Collection, data filtering and scale
+  factors [#1572](https://github.com/EnMAP-Box/enmap-box/issues/1572)
+* Enhancements spectral_data expression function [#1586](https://github.com/EnMAP-Box/enmap-box/issues/1586)
+* [View Area] dropping a vector layer without geometry should open the Attribute
+  Table [#1591](https://github.com/EnMAP-Box/enmap-box/issues/1591)
+* Add import algorithm for IPERLITE L1C product [#1592](https://github.com/EnMAP-Box/enmap-box/issues/1592)
+
 ### Fixed Bugs
+
 <details><summary>Show all (65)</summary>
 
 * Invalid STAC outputs [#853](https://github.com/EnMAP-Box/enmap-box/issues/853)
-* RuntimeError: ...\observation.tif: No such file or directory [#1091](https://github.com/EnMAP-Box/enmap-box/issues/1091)
+* RuntimeError: ...\observation.tif: No such file or
+  directory [#1091](https://github.com/EnMAP-Box/enmap-box/issues/1091)
 * ProfileAnalyticsApp causes Segfaults [#1364](https://github.com/EnMAP-Box/enmap-box/issues/1364)
-* [Profile Analytics] AttributeError: 'QgsFileWidget' object has no attribute 'dialog' [#1376](https://github.com/EnMAP-Box/enmap-box/issues/1376)
+* [Profile Analytics] AttributeError: 'QgsFileWidget' object has no attribute
+  'dialog' [#1376](https://github.com/EnMAP-Box/enmap-box/issues/1376)
 * Duplicate entries in conda environment files. [#1378](https://github.com/EnMAP-Box/enmap-box/issues/1378)
 * EnMAP-Box 3.17.1 - colorama package is missing [#1381](https://github.com/EnMAP-Box/enmap-box/issues/1381)
 * EnMAP-Box does not open ENVI .bsq files [#1382](https://github.com/EnMAP-Box/enmap-box/issues/1382)
-* [Classification workflow (deprecated)] ImportError: cannot import name 'EnviSpectralLibraryIO' from 'enmapbox.qgispluginsupport.qps.speclib.io.envi' [#1384](https://github.com/EnMAP-Box/enmap-box/issues/1384)
-* Scikit-learn 1.8 'CatBoostRegressor' object has no attribute '__sklearn_tags__'. [#1388](https://github.com/EnMAP-Box/enmap-box/issues/1388)
+* [Classification workflow (deprecated)] ImportError: cannot import name 'EnviSpectralLibraryIO' from
+  'enmapbox.qgispluginsupport.qps.speclib.io.envi' [#1384](https://github.com/EnMAP-Box/enmap-box/issues/1384)
+* Scikit-learn 1.8 'CatBoostRegressor' object has no attribute '__sklearn_tags__
+  '. [#1388](https://github.com/EnMAP-Box/enmap-box/issues/1388)
 * Export spectral profiles default speclib [#1401](https://github.com/EnMAP-Box/enmap-box/issues/1401)
-* ERROR 5: : GDALDataset::GetRasterBand(5) - Illegal band # makes QGIS crash if enmap-box plugin is installed [#1408](https://github.com/EnMAP-Box/enmap-box/issues/1408)
-* [Raster Layer Styling] displaying no data bands is crashing Python [#1422](https://github.com/EnMAP-Box/enmap-box/issues/1422)
-* AttributeError: 'SpectralLibraryDock' object has no attribute 'docks' [#1430](https://github.com/EnMAP-Box/enmap-box/issues/1430)
+* ERROR 5: : GDALDataset::GetRasterBand(5) - Illegal band # makes QGIS crash if enmap-box plugin is
+  installed [#1408](https://github.com/EnMAP-Box/enmap-box/issues/1408)
+* [Raster Layer Styling] displaying no data bands is crashing
+  Python [#1422](https://github.com/EnMAP-Box/enmap-box/issues/1422)
+* AttributeError: 'SpectralLibraryDock' object has no attribute
+  'docks' [#1430](https://github.com/EnMAP-Box/enmap-box/issues/1430)
 * Spectral Library Plot, KeyError: '-1' [#1431](https://github.com/EnMAP-Box/enmap-box/issues/1431)
-* AttributeError: 'ProfileVisualizationGroup' object has no attribute 'name' [#1433](https://github.com/EnMAP-Box/enmap-box/issues/1433)
+* AttributeError: 'ProfileVisualizationGroup' object has no attribute
+  'name' [#1433](https://github.com/EnMAP-Box/enmap-box/issues/1433)
 * Show datasource tooltip [#1434](https://github.com/EnMAP-Box/enmap-box/issues/1434)
-* [Raster Layer Styling] stretching range not correctly initialized [#1435](https://github.com/EnMAP-Box/enmap-box/issues/1435)
+* [Raster Layer Styling] stretching range not correctly
+  initialized [#1435](https://github.com/EnMAP-Box/enmap-box/issues/1435)
 * Map Linking on center [#1436](https://github.com/EnMAP-Box/enmap-box/issues/1436)
 * No module named 'PyQt5.QtWebKitWidgets' [#1444](https://github.com/EnMAP-Box/enmap-box/issues/1444)
-* Spectral Library Viewer: Unable to show raster layer bands, layer not set [#1446](https://github.com/EnMAP-Box/enmap-box/issues/1446)
-* Importing enpt leads to Fatal Python error: Segmentation fault [#1447](https://github.com/EnMAP-Box/enmap-box/issues/1447)
+* Spectral Library Viewer: Unable to show raster layer bands, layer not
+  set [#1446](https://github.com/EnMAP-Box/enmap-box/issues/1446)
+* Importing enpt leads to Fatal Python error: Segmentation
+  fault [#1447](https://github.com/EnMAP-Box/enmap-box/issues/1447)
 * BatchDialog error [#1450](https://github.com/EnMAP-Box/enmap-box/issues/1450)
 * [Spectral View] GeoJSON library not visualized correctly [#1452](https://github.com/EnMAP-Box/enmap-box/issues/1452)
-* [Create classification dataset (from categorized spectral library)] ValueError: Null geometry cannot be converted to a point. [#1454](https://github.com/EnMAP-Box/enmap-box/issues/1454)
-* Spectral Library import of EcoSIS csv file fails to import metadata [#1457](https://github.com/EnMAP-Box/enmap-box/issues/1457)
-* Import USGS Spectral Library 07 - NIC4 Nicolet has wrong wavelength values [#1466](https://github.com/EnMAP-Box/enmap-box/issues/1466)
+* [Create classification dataset (from categorized spectral library)] ValueError: Null geometry cannot be converted to a
+  point. [#1454](https://github.com/EnMAP-Box/enmap-box/issues/1454)
+* Spectral Library import of EcoSIS csv file fails to import
+  metadata [#1457](https://github.com/EnMAP-Box/enmap-box/issues/1457)
+* Import USGS Spectral Library 07 - NIC4 Nicolet has wrong wavelength
+  values [#1466](https://github.com/EnMAP-Box/enmap-box/issues/1466)
 * No module named 'PyQt5.QtWebKitWidgets' [#1485](https://github.com/EnMAP-Box/enmap-box/issues/1485)
 * Spectral Index Explorer - low contrast [#1490](https://github.com/EnMAP-Box/enmap-box/issues/1490)
-* rasterlayerstylingpanel AttributeError: 'QgsSingleBandGrayRenderer' object has no attribute 'redContrastEnhancement' [#1492](https://github.com/EnMAP-Box/enmap-box/issues/1492)
-* RasterLayerStyling Panel changes color stretch without being (t)asked for [#1494](https://github.com/EnMAP-Box/enmap-box/issues/1494)
+* RasterLayerStylingPanel AttributeError: 'QgsSingleBandGrayRenderer' object has no attribute
+  'redContrastEnhancement' [#1492](https://github.com/EnMAP-Box/enmap-box/issues/1492)
+* RasterLayerStyling Panel changes color stretch without being (t)asked
+  for [#1494](https://github.com/EnMAP-Box/enmap-box/issues/1494)
 * Spectral Index Explorer - Memory Overload [#1499](https://github.com/EnMAP-Box/enmap-box/issues/1499)
 * [Land Cover Change Statistics] layers not selectable [#1512](https://github.com/EnMAP-Box/enmap-box/issues/1512)
-* [Spectral Profile Sources] removed sources are still visible [#1517](https://github.com/EnMAP-Box/enmap-box/issues/1517)
+* [Spectral Profile Sources] removed sources are still
+  visible [#1517](https://github.com/EnMAP-Box/enmap-box/issues/1517)
 * EnMAP-Box "Light" is broken [#1518](https://github.com/EnMAP-Box/enmap-box/issues/1518)
 * NameError: name 'qgisMainApp' is not defined [#1541](https://github.com/EnMAP-Box/enmap-box/issues/1541)
-* [MultiSourceMultiBandColorRenderer] min-max parameters are not updating correctly [#1553](https://github.com/EnMAP-Box/enmap-box/issues/1553)
-* AttributeError: 'QgsRasterLayer' object has no attribute 'geometryType' in drag 'n drop [#1562](https://github.com/EnMAP-Box/enmap-box/issues/1562)
-* [map view cross hair style] size option not working correctly [#1574](https://github.com/EnMAP-Box/enmap-box/issues/1574)
-* [map view cross hair style] gap option not working correctly [#1575](https://github.com/EnMAP-Box/enmap-box/issues/1575)
+* [MultiSourceMultiBandColorRenderer] min-max parameters are not updating
+  correctly [#1553](https://github.com/EnMAP-Box/enmap-box/issues/1553)
+* AttributeError: 'QgsRasterLayer' object has no attribute 'geometryType' in drag &
+  drop [#1562](https://github.com/EnMAP-Box/enmap-box/issues/1562)
+* [map view cross hair style] size option not working
+  correctly [#1574](https://github.com/EnMAP-Box/enmap-box/issues/1574)
+* [map view cross hair style] gap option not working
+  correctly [#1575](https://github.com/EnMAP-Box/enmap-box/issues/1575)
 * [Spectral View] import spectral profiles gives error [#1577](https://github.com/EnMAP-Box/enmap-box/issues/1577)
 * [Spectral view] add profiles menu not showing [#1578](https://github.com/EnMAP-Box/enmap-box/issues/1578)
 * [Processing Toolbox] not working [#1579](https://github.com/EnMAP-Box/enmap-box/issues/1579)
-* [Spectral Profile Sources] list of target speclibs not visible [#1581](https://github.com/EnMAP-Box/enmap-box/issues/1581)
+* [Spectral Profile Sources] list of target speclibs not
+  visible [#1581](https://github.com/EnMAP-Box/enmap-box/issues/1581)
 * [Text View] Save As not working correctly [#1582](https://github.com/EnMAP-Box/enmap-box/issues/1582)
 * [Text View] missing title bar [#1583](https://github.com/EnMAP-Box/enmap-box/issues/1583)
 * [Cursor Location Values] changing CRS crashes Python [#1584](https://github.com/EnMAP-Box/enmap-box/issues/1584)
-* [Cursor Location Values] point feature values are not shown [#1585](https://github.com/EnMAP-Box/enmap-box/issues/1585)
-* context menu not working [#1588](https://github.com/EnMAP-Box/enmap-box/issues/1588)
-* deselect seleted features tool button not working [#1589](https://github.com/EnMAP-Box/enmap-box/issues/1589)
-* draw new feature not working [#1590](https://github.com/EnMAP-Box/enmap-box/issues/1590)
-* [processing] missing parameters and RuntimeError: wrapped C/C++ object of type [...] has been deleted [#1599](https://github.com/EnMAP-Box/enmap-box/issues/1599)
-* [Add subdatasets] TypeError: argument should be a str or an os.PathLike object where __fspath__ returns a str, not 'QgsProviderSublayerDetails' [#1600](https://github.com/EnMAP-Box/enmap-box/issues/1600)
+* [Cursor Location Values] point feature values are not
+  shown [#1585](https://github.com/EnMAP-Box/enmap-box/issues/1585)
+* Context menu not working [#1588](https://github.com/EnMAP-Box/enmap-box/issues/1588)
+* Deselect seleted features tool button not working [#1589](https://github.com/EnMAP-Box/enmap-box/issues/1589)
+* Draw new feature not working [#1590](https://github.com/EnMAP-Box/enmap-box/issues/1590)
+* [processing] missing parameters and RuntimeError: wrapped C/C++ object of type [...] has been
+  deleted [#1599](https://github.com/EnMAP-Box/enmap-box/issues/1599)
+* [Add subdatasets] TypeError: argument should be a str or an os.PathLike object where __fspath__ returns a str, not
+  'QgsProviderSublayerDetails' [#1600](https://github.com/EnMAP-Box/enmap-box/issues/1600)
 * [Map View] adding point features in shapefile not working [#1602](https://github.com/EnMAP-Box/enmap-box/issues/1602)
-* [EnPT] gives ModuleNotFoundError: No module named 'processing.gui.AlgorithmDialog' [#1603](https://github.com/EnMAP-Box/enmap-box/issues/1603)
-* [EnSoMAP] gives ModuleNotFoundError: No module named 'PyQt6.Qt' [#1604](https://github.com/EnMAP-Box/enmap-box/issues/1604)
+* [EnPT] gives ModuleNotFoundError: No module named
+  'processing.gui.AlgorithmDialog' [#1603](https://github.com/EnMAP-Box/enmap-box/issues/1603)
+* [EnSoMAP] gives ModuleNotFoundError: No module named
+  'PyQt6.Qt' [#1604](https://github.com/EnMAP-Box/enmap-box/issues/1604)
 * [Spectral View] default speclib in created but not used [#1607](https://github.com/EnMAP-Box/enmap-box/issues/1607)
 * [Spectral View] profile styling not working correctly [#1608](https://github.com/EnMAP-Box/enmap-box/issues/1608)
-* [Spectral View] clear profile selection not working correctly [#1609](https://github.com/EnMAP-Box/enmap-box/issues/1609)
-* [Map View] ImportError: cannot import name 'MapDock' from 'enmapbox.gui.dataviews.docks' [#1611](https://github.com/EnMAP-Box/enmap-box/issues/1611)
-* [Spectral Processing] running algorithms multiple times can lead to execution failed error [#1615](https://github.com/EnMAP-Box/enmap-box/issues/1615)
-* [Spectral Processing] restored output names are incorrectly [#1617](https://github.com/EnMAP-Box/enmap-box/issues/1617)
-* [Spectral Processing] raster math algo not working (no data sources visible) [#1618](https://github.com/EnMAP-Box/enmap-box/issues/1618)
+* [Spectral View] clear profile selection not working
+  correctly [#1609](https://github.com/EnMAP-Box/enmap-box/issues/1609)
+* [Map View] ImportError: cannot import name 'MapDock' from
+  'enmapbox.gui.dataviews.docks' [#1611](https://github.com/EnMAP-Box/enmap-box/issues/1611)
+* [Spectral Processing] running algorithms multiple times can lead to execution failed
+  error [#1615](https://github.com/EnMAP-Box/enmap-box/issues/1615)
+* [Spectral Processing] restored output names are
+  incorrectly [#1617](https://github.com/EnMAP-Box/enmap-box/issues/1617)
+* [Spectral Processing] raster math algo not working (no data sources
+  visible) [#1618](https://github.com/EnMAP-Box/enmap-box/issues/1618)
 * [Map View] select features by polygon not working [#1621](https://github.com/EnMAP-Box/enmap-box/issues/1621)
 * [Data Views] singleband pseudocolor rendering not working [#1631](https://github.com/EnMAP-Box/enmap-box/issues/1631)
-* [Layer Properties] predefined band combination combobox is empty [#1633](https://github.com/EnMAP-Box/enmap-box/issues/1633)
+* [Layer Properties] predefined band combination combobox is
+  empty [#1633](https://github.com/EnMAP-Box/enmap-box/issues/1633)
+
 </details>
 
 ## Version 3.17.9 (2026-09-02)
 
-* fixes drag and drop of raster layers onto an empty EnMAP-Box
+* Fixes drag and drop of raster layers onto an empty EnMAP-Box
   ([#1562](https://github.com/EnMAP-Box/enmap-box/issues/1562))
-* fixes import of Spectral Evolution *.sed files ([qps #227](https://github.com/EnMAP-Box/qgispluginsupport/issues/227))
-* improved reading of time stamps in SED and SVC files
+* Fixes import of Spectral Evolution *.sed files ([qps #227](https://github.com/EnMAP-Box/qgispluginsupport/issues/227))
+* Improved reading of time stamps in SED and SVC files
 * Spectral Processing dialog can read virtual layers. This allows, for example, using the `Create Spectral Indices`
   algorithm on spectral libraries.
 
 ## Version 3.17.8 (2026-08-03)
 
-* fixes the 'RasterInterfaceCapabilities' has no attribute 'Size'
+* Fixes the 'RasterInterfaceCapabilities' has no attribute 'Size'
   error [qps #225](https://github.com/EnMAP-Box/qgispluginsupport/issues/223)
 
 ## Version 3.17.7 (2026-05-29)
 
-* added short-cuts to visualize raster layer profiles in spectral views
+* Added short-cuts to visualize raster layer profiles in spectral views
   ([#1534](https://github.com/EnMAP-Box/enmap-box/issues/1534))
-* fixed band statistics dialog ([#1513](https://github.com/EnMAP-Box/enmap-box/issues/1513))
-* tooltips related to map layers show the layer id ([#1505](https://github.com/EnMAP-Box/enmap-box/issues/1505))
-* fixed text color in spectral profile source panel
-* added button to enable/disable the crosshair in all maps ([#1335](https://github.com/EnMAP-Box/enmap-box/issues/1335))
-* fixed Sentinel-2 L2A wavelength ([#1532](https://github.com/EnMAP-Box/enmap-box/issues/1530))
-* update conda environments ([1518](https://github.com/EnMAP-Box/enmap-box/issues/1518))
+* Fixed band statistics dialog ([#1513](https://github.com/EnMAP-Box/enmap-box/issues/1513))
+* Tooltips related to map layers show the layer id ([#1505](https://github.com/EnMAP-Box/enmap-box/issues/1505))
+* Fixed text color in spectral profile source panel
+* Added button to enable/disable the crosshair in all maps ([#1335](https://github.com/EnMAP-Box/enmap-box/issues/1335))
+* Fixed Sentinel-2 L2A wavelength ([#1532](https://github.com/EnMAP-Box/enmap-box/issues/1530))
+* Update conda environments ([1518](https://github.com/EnMAP-Box/enmap-box/issues/1518))
 
 ## Version 3.17 (2025-11-09)
 
@@ -141,13 +195,13 @@ _This release was tested under QGIS 3.40 (LTR) and 3.44 (latest release)._
 ### New Features
 
 * EnMAP-Box opens Tanager \*.h5 files and reads wavelength information
-* separate QgsProjects: EnMAP-Box widgets now show layers that are opened in EnMAP-Box only
-* revisited start of processing algorithms
-* if started from EnMAP-Box, the results returned from QGIS Processing Algorithms are added directly to the EnMAP-Box,
+* Separate QgsProjects: EnMAP-Box widgets now show layers that are opened in EnMAP-Box only
+* Revisited start of processing algorithms
+* If started from EnMAP-Box, the results returned from QGIS Processing Algorithms are added directly to the EnMAP-Box,
   keeping the QGIS Project clean
-* a new dialog allows selecting layers from the main QGIS to be added as data sources
+* A new dialog allows selecting layers from the main QGIS to be added as data sources
   ([#1487](https://github.com/EnMAP-Box/enmap-box/pull/1487))
-* added support for vector tile layers ([#860](https://github.com/EnMAP-Box/enmap-box/issues/860))
+* Added support for vector tile layers ([#860](https://github.com/EnMAP-Box/enmap-box/issues/860))
 
 #### Spectral Library Viewer
 
@@ -155,21 +209,21 @@ The Spectral Library Viewer and the I/O for external spectral library formats ha
 issues [100](https://github.com/EnMAP-Box/qgispluginsupport/issues/100) and
 [113](https://github.com/EnMAP-Box/qgispluginsupport/issues/113):
 
-* faster reading and visualization of spectral profiles
-* a single viewer can visualize profiles from different vector layers
-* added interactive legend that allows hiding / showing single profiles
-* added profile statistics, e.g. mean and stddev profiles
-* import and export of spectral profiles has been completely revised and is now implemented as QGIS Processing
+* Faster reading and visualization of spectral profiles
+* A single viewer can visualize profiles from different vector layers
+* Added interactive legend that allows hiding / showing single profiles
+* Added profile statistics, e.g. mean and stddev profiles
+* Import and export of spectral profiles has been completely revised and is now implemented as QGIS Processing
   Algorithms (see below)
-* supports import of ECOSTRESS data
-* new "Data" field allows modifying x and y values, e.g., to scale profile
+* Supports import of ECOSTRESS data
+* New "Data" field allows modifying x and y values, e.g., to scale profile
   values [#1459](https://github.com/EnMAP-Box/enmap-box/issues/1459)
-* fixed several visual glitches in the plot settings and profile source trees (text colors, sizes)
+* Fixed several visual glitches in the plot settings and profile source trees (text colors, sizes)
 * Attribute table, form view: JSON viewer shows list values in one line, fixed saving and loading of changed profile
   data
-* vector sources can be dropped from data-source panel onto the spectral library
+* Vector sources can be dropped from data-source panel onto the spectral library
   viewer [#1501](https://github.com/EnMAP-Box/enmap-box/issues/1501)
-* increase the minimum size of spectral profile editor
+* Increase the minimum size of spectral profile editor
   widgets [#1509](https://github.com/EnMAP-Box/enmap-box/issues/1509)
 
 #### Applications
@@ -200,7 +254,7 @@ issues [100](https://github.com/EnMAP-Box/qgispluginsupport/issues/100) and
 * [Changelog] add support for manual editing [#1119](https://github.com/EnMAP-Box/enmap-box/issues/1119)
 * [Class Fraction/Probability Renderer] match categories by name when pasting a
   style  [#1178](https://github.com/EnMAP-Box/enmap-box/issues/1178)
-* add algorithm for converting absolute filenames into relative filenames inside a
+* Add algorithm for converting absolute filenames into relative filenames inside a
   VRT [#1195](https://github.com/EnMAP-Box/enmap-box/issues/1195)
 * [Testdata] add support for testdata management in stand-alone
   QGIS [#1227](https://github.com/EnMAP-Box/enmap-box/issues/1227)
@@ -209,7 +263,7 @@ issues [100](https://github.com/EnMAP-Box/qgispluginsupport/issues/100) and
 * [Spectral View] can't create a new and empty spectral view [#1310](https://github.com/EnMAP-Box/enmap-box/issues/1310)
 * [Spectral View] deactivated candidate profile is still
   displayed [#1330](https://github.com/EnMAP-Box/enmap-box/issues/1330)
-* unified config files [#1332](https://github.com/EnMAP-Box/enmap-box/issues/1332)
+* Unified config files [#1332](https://github.com/EnMAP-Box/enmap-box/issues/1332)
 
 ### Fixed Bugs
 
@@ -227,7 +281,7 @@ issues [100](https://github.com/EnMAP-Box/qgispluginsupport/issues/100) and
   mapSettings' [#1141](https://github.com/EnMAP-Box/enmap-box/issues/1141)
 * [CI] TestPrepareRegressionDatasetFromContinuousVectorAlgorithm.test_excludeBadBands fails with AssertionError: 218 !=
   0 [#1153](https://github.com/EnMAP-Box/enmap-box/issues/1153)
-* test_TranslateRasterAlgorithm fails with: assert outGdalDataset is not
+* Test_TranslateRasterAlgorithm fails with: assert outGdalDataset is not
   None [#1156](https://github.com/EnMAP-Box/enmap-box/issues/1156)
 * [Import Sentinel-2 L2A product] missing CRS [#1163](https://github.com/EnMAP-Box/enmap-box/issues/1163)
 * Error Importing L2A EnMAP file, when Windows Path is too
@@ -258,13 +312,13 @@ issues [100](https://github.com/EnMAP-Box/qgispluginsupport/issues/100) and
 * Import EnMAP L2A product [#1262](https://github.com/EnMAP-Box/enmap-box/issues/1262)
 * [CI] test_SpectralResamplingByWavelengthAndFwhmAlgorithm: AssertionError: -36108144.0 != np.float32
   (-3.610814e+07) [#1266](https://github.com/EnMAP-Box/enmap-box/issues/1266)
-* test_ConvexHullAlgorithm fail [#1267](https://github.com/EnMAP-Box/enmap-box/issues/1267)
+* Test_ConvexHullAlgorithm fail [#1267](https://github.com/EnMAP-Box/enmap-box/issues/1267)
 * MaskRasterDataProvider causes SegFaults [#1268](https://github.com/EnMAP-Box/enmap-box/issues/1268)
 * RasterLayerStyling Panel causes QGIS crash by segfault [#1271](https://github.com/EnMAP-Box/enmap-box/issues/1271)
 * [CI] test_CreateMaskAlgorithm.py several tests fail [#1276](https://github.com/EnMAP-Box/enmap-box/issues/1276)
-* several apps define a QDockWidget inside the UI file but refer to it as a QgsDockWidget in the PY
+* Several apps define a QDockWidget inside the UI file but refer to it as a QgsDockWidget in the PY
   file [#1283](https://github.com/EnMAP-Box/enmap-box/issues/1283)
-* Sensor Import Panel fails on linux & macOS [#1295](https://github.com/EnMAP-Box/enmap-box/issues/1295)
+* Sensor Import Panel fails on Linux & macOS [#1295](https://github.com/EnMAP-Box/enmap-box/issues/1295)
 * [Processing] AttributeError: 'NoneType' object has no attribute '
   mapTool' [#1300](https://github.com/EnMAP-Box/enmap-box/issues/1300)
 * [Processing] layer list shows old layers, which aren't available
@@ -275,9 +329,9 @@ issues [100](https://github.com/EnMAP-Box/qgispluginsupport/issues/100) and
 * [Data Sources] the node to the actual speclib is missing [#1311](https://github.com/EnMAP-Box/enmap-box/issues/1311)
 * [Profile Analytics] AttributeError: 'SpectralLibraryDock' object has no attribute '
   speclib' [#1323](https://github.com/EnMAP-Box/enmap-box/issues/1323)
-* candidate profiles aren't plotted correctly in second Spectral
+* Candidate profiles aren't plotted correctly in second Spectral
   View [#1325](https://github.com/EnMAP-Box/enmap-box/issues/1325)
-* candidate profile not plotted correctly and profile wrongly added to source (edits file on
+* Candidate profile not plotted correctly and profile wrongly added to source (edits file on
   disk) [#1326](https://github.com/EnMAP-Box/enmap-box/issues/1326)
 * [Spectral View] deactivated candidate profile is still
   displayed [#1330](https://github.com/EnMAP-Box/enmap-box/issues/1330)
@@ -289,7 +343,7 @@ issues [100](https://github.com/EnMAP-Box/qgispluginsupport/issues/100) and
   positions [#1339](https://github.com/EnMAP-Box/enmap-box/issues/1339)
 * [Spectral View] when adding a feature in a visualized speclib, the plot is not
   updated [#1345](https://github.com/EnMAP-Box/enmap-box/issues/1345)
-* processing algorithm CLI help text contain HTML tags [#1348](https://github.com/EnMAP-Box/enmap-box/issues/1348)
+* Processing algorithm CLI help text contain HTML tags [#1348](https://github.com/EnMAP-Box/enmap-box/issues/1348)
 * ENVI BSQ files can be opened by drag and drop [#1382](https://github.com/EnMAP-Box/enmap-box/issues/1382)
 * [Spectral View] fixed extraction of profiles from raster
   image [#1383](https://github.com/EnMAP-Box/enmap-box/issues/1383)
@@ -298,7 +352,7 @@ issues [100](https://github.com/EnMAP-Box/qgispluginsupport/issues/100) and
 * [Spectral View] profile candidates get also shown when selected-features-only mode is activated
 * Vector layer properties dialag: activated the button to start / stop the editing
   mode [#1489](https://github.com/EnMAP-Box/enmap-box/issues/1489)
-* fixed a bug that occured on Linux native installations on moving of map views
+* Fixed a bug that occured on Linux native installations on moving of map views
 
 </details>
 
@@ -310,7 +364,7 @@ _This release was tested under QGIS 3.40 (LTR) and 3.42 (latest release)._
 
 #### Applications
 
-* add application for semantic segmentation via deep
+* Add application for semantic segmentation via deep
   learning [#1068](https://github.com/EnMAP-Box/enmap-box/issues/1068)
 
 #### Data / Metadata Model
@@ -330,7 +384,7 @@ _This release was tested under QGIS 3.40 (LTR) and 3.42 (latest release)._
 
 * [Import Spectral Profiles] add support for Spectra Vista Corp-SVC Field
   Spectrometers [#662](https://github.com/EnMAP-Box/enmap-box/issues/662)
-* add QLabel that scales pixmaps while keeping aspect ration [#1114](https://github.com/EnMAP-Box/enmap-box/issues/1114)
+* Add QLabel that scales pixmaps while keeping aspect ration [#1114](https://github.com/EnMAP-Box/enmap-box/issues/1114)
 
 ### Fixed Bugs
 
@@ -342,12 +396,12 @@ _This release was tested under QGIS 3.40 (LTR) and 3.42 (latest release)._
 * [Spectral View] saving spectral library modification breaks profile plot in editor
   widget [#1080](https://github.com/EnMAP-Box/enmap-box/issues/1080)
 * Cannot open true color a file [#1088](https://github.com/EnMAP-Box/enmap-box/issues/1088)
-* removed dependency on gdal.const.DMD_CREATIONFIELDDATASUBTYPES #858,
+* Removed dependency on gdal.const.DMD_CREATIONFIELDDATASUBTYPES #858,
   #886, [#986](https://github.com/EnMAP-Box/enmap-box/issues/986) [#843](https://github.com/EnMAP-Box/enmap-box/issues/843)
 
-* fixed copy & paste of layer rendering styles [#qps 86](https://github.com/EnMAP-Box/qgispluginsupport/issues/86)
+* Fixed copy & paste of layer rendering styles [#qps 86](https://github.com/EnMAP-Box/qgispluginsupport/issues/86)
 
-* typeguard version 3+ is not
+* Typeguard version 3+ is not
   supported [#430](https://github.com/EnMAP-Box/enmap-box/issues/430) [#398](https://github.com/EnMAP-Box/enmap-box/issues/398) [#455](https://github.com/EnMAP-Box/enmap-box/issues/455) [#789](https://github.com/EnMAP-Box/enmap-box/issues/789) [#1096](https://github.com/EnMAP-Box/enmap-box/issues/1096)
     * typeguard v3+ has severe performance problems
     * freezed typeguard to v2.13.3 and shipped as enmapbox.typeguard
@@ -362,14 +416,14 @@ _This release was tested under QGIS 3.34 (LTR) and 3.38 (latest release)._
 
 #### Applications
 
-* add algorithm and interactive tool for plotting trajectories of land cover change over time via Sankey
+* Add algorithm and interactive tool for plotting trajectories of land cover change over time via Sankey
   plot [#924](https://github.com/EnMAP-Box/enmap-box/issues/924)
 
 #### Data / Metadata Model
 
-* support temporal metadata provided by 'time' dimension in NetCDF
+* Support temporal metadata provided by 'time' dimension in NetCDF
   files [#906](https://github.com/EnMAP-Box/enmap-box/issues/906)
-* support temporal metadata provided by .aux.json files created with R-cran terra
+* Support temporal metadata provided by .aux.json files created with R-cran terra
   package [#907](https://github.com/EnMAP-Box/enmap-box/issues/907)
 
 #### GUI
@@ -380,33 +434,33 @@ _This release was tested under QGIS 3.34 (LTR) and 3.38 (latest release)._
 #### Processing Algorithms
 
 * Import USGS ASCII Speclib [#302](https://github.com/EnMAP-Box/enmap-box/issues/302)
-* add import algorithms for Planet Scope products [#492](https://github.com/EnMAP-Box/enmap-box/issues/492)
+* Add import algorithms for Planet Scope products [#492](https://github.com/EnMAP-Box/enmap-box/issues/492)
 * [Classification workflow] support OOB validation [#910](https://github.com/EnMAP-Box/enmap-box/issues/910)
 * [Create classification/regression/unsupervised dataset] store sample locations inside a dataset if
   available [#911](https://github.com/EnMAP-Box/enmap-box/issues/911)
 * [Classification workflow] add "classification layer accuracy and area report"
   output [#912](https://github.com/EnMAP-Box/enmap-box/issues/912)
-* implement "Create spectral library (from classification dataset)
+* Implement "Create spectral library (from classification dataset)
   " [#917](https://github.com/EnMAP-Box/enmap-box/issues/917)
-* add algorithm and interactive tool for plotting trajectories of land cover change over time via Sankey
+* Add algorithm and interactive tool for plotting trajectories of land cover change over time via Sankey
   plot [#924](https://github.com/EnMAP-Box/enmap-box/issues/924)
-* add algorithms for creating spectral library from classification/regression
+* Add algorithms for creating spectral library from classification/regression
   dataset [#931](https://github.com/EnMAP-Box/enmap-box/issues/931)
 * [Raster layer bounding polygon] add option for convex hull [#950](https://github.com/EnMAP-Box/enmap-box/issues/950)
 * [Analysis ready data] add algorithm for raster tiling [#953](https://github.com/EnMAP-Box/enmap-box/issues/953)
-* add "Aggregate raster layers" algorithm [#956](https://github.com/EnMAP-Box/enmap-box/issues/956)
-* add algorithm for creating a raster mask [#959](https://github.com/EnMAP-Box/enmap-box/issues/959)
+* Add "Aggregate raster layers" algorithm [#956](https://github.com/EnMAP-Box/enmap-box/issues/956)
+* Add algorithm for creating a raster mask [#959](https://github.com/EnMAP-Box/enmap-box/issues/959)
 * [Import EnMAP L2A product] support L2A Analysis Ready Data from Geoservice /
   EOLAB [#973](https://github.com/EnMAP-Box/enmap-box/issues/973)
 * [Import EnMAP L2A product] derive bad band information from metadata
   file [#974](https://github.com/EnMAP-Box/enmap-box/issues/974)
-* in all algorithms with VRT raster output, also support GTiff and ENVI
+* In all algorithms with VRT raster output, also support GTiff and ENVI
   outputs [#977](https://github.com/EnMAP-Box/enmap-box/issues/977)
 
 #### Miscellaneous
 
-* implement auto-generated changelog [#938](https://github.com/EnMAP-Box/enmap-box/issues/938)
-* update script conda environments [#951](https://github.com/EnMAP-Box/enmap-box/issues/951)
+* Implement auto-generated changelog [#938](https://github.com/EnMAP-Box/enmap-box/issues/938)
+* Update script conda environments [#951](https://github.com/EnMAP-Box/enmap-box/issues/951)
 
 ### Fixed Bugs
 
@@ -445,7 +499,7 @@ _This release was tested under QGIS 3.34 (LTR) and 3.36 (latest release)._
 
 #### Data / Metadata Model
 
-* add support for STAC-like metadata sidecar files [#753](https://github.com/EnMAP-Box/enmap-box/issues/753)
+* Add support for STAC-like metadata sidecar files [#753](https://github.com/EnMAP-Box/enmap-box/issues/753)
 * [RasterWriter] dump all metadata into the *.stac.json sidecar file on object
   destruction [#768](https://github.com/EnMAP-Box/enmap-box/issues/768)
 
@@ -465,16 +519,16 @@ _This release was tested under QGIS 3.34 (LTR) and 3.36 (latest release)._
 #### Processing Algorithms
 
 * [ClassificationWorkflowAlgorithm] make input raster optional [#631](https://github.com/EnMAP-Box/enmap-box/issues/631)
-* add algorithm for deriving the bounding polygon of a raster
+* Add algorithm for deriving the bounding polygon of a raster
   layer [#634](https://github.com/EnMAP-Box/enmap-box/issues/634)
 * [Import XYZ product] set default style to TrueColor [#635](https://github.com/EnMAP-Box/enmap-box/issues/635)
-* implement processing algorithm for exporting classification dataset into FORCE text file
+* Implement processing algorithm for exporting classification dataset into FORCE text file
   formats [#664](https://github.com/EnMAP-Box/enmap-box/issues/664)
 * [Sample raster layer values algo] add "Skip no data pixel"
   option [#682](https://github.com/EnMAP-Box/enmap-box/issues/682)
 * [Class fraction layer from categorized vector layer] also support the raster case in the same
   algo [#702](https://github.com/EnMAP-Box/enmap-box/issues/702)
-* add algorithm for scaling/converting raster data [#765](https://github.com/EnMAP-Box/enmap-box/issues/765)
+* Add algorithm for scaling/converting raster data [#765](https://github.com/EnMAP-Box/enmap-box/issues/765)
 * [Create classification dataset (from categorized spectral library)] add option for excluding bad
   bands [#766](https://github.com/EnMAP-Box/enmap-box/issues/766)
 * [Spectral resampling (to wavelength)] add option for selecting the nearest
@@ -486,7 +540,7 @@ _This release was tested under QGIS 3.34 (LTR) and 3.36 (latest release)._
 
 * [Scripts/EnFireMAP] add script for sampling point data from data
   cube [#681](https://github.com/EnMAP-Box/enmap-box/issues/681)
-* split and restructure the requirement.txt file by operating system and Python
+* Split and restructure the requirement.txt file by operating system and Python
   environment [#701](https://github.com/EnMAP-Box/enmap-box/issues/701)
 
 ### Fixed Bugs
@@ -495,25 +549,25 @@ _This release was tested under QGIS 3.34 (LTR) and 3.36 (latest release)._
 
 * [GEE Time Series Explorer] AttributeError: 'GeeTemporalProfileDockWidget' object has no attribute '
   onDownloadLayerProfilesClicked' [#691](https://github.com/EnMAP-Box/enmap-box/issues/691)
-* splash screen not showing up on EnMAP-Box startup [#714](https://github.com/EnMAP-Box/enmap-box/issues/714)
+* Splash screen not showing up on EnMAP-Box startup [#714](https://github.com/EnMAP-Box/enmap-box/issues/714)
 * Error in executing EnPT - EnMAP Processing Tool (v0.7.6) for Level-1B to Level-2A
   conversion [#719](https://github.com/EnMAP-Box/enmap-box/issues/719)
-* trouble with numba>=0.57 [#735](https://github.com/EnMAP-Box/enmap-box/issues/735)
+* Trouble with numba>=0.57 [#735](https://github.com/EnMAP-Box/enmap-box/issues/735)
 * [Data Views] spectral view layer legend not correctly
   updated [#737](https://github.com/EnMAP-Box/enmap-box/issues/737)
 * [Spectral View] "Automatically pan to current feature" in isn't working in Form
   View [#750](https://github.com/EnMAP-Box/enmap-box/issues/750)
 * [Layer Properties > GDAL Metadata] copy&paste wavelength values from ENVI Header to Band Metadata table isn't
   working [#754](https://github.com/EnMAP-Box/enmap-box/issues/754)
-* error from decorrelationstretchdialog.py : MinMaxScaler must be an instance of 'tuple'. Got [0, 255]
+* Error from decorrelationstretchdialog.py : MinMaxScaler must be an instance of 'tuple'. Got [0, 255]
   instead [#771](https://github.com/EnMAP-Box/enmap-box/issues/771)
-* after stop vector editing, the "Add point feature" map tool is still
+* After stop vector editing, the "Add point feature" map tool is still
   shown [#774](https://github.com/EnMAP-Box/enmap-box/issues/774)
 * [Cursor location values panel] category color and name isn't shown for last
   category [#775](https://github.com/EnMAP-Box/enmap-box/issues/775)
 * [Classification layer accuracy and area report] layer styling is set back to
   default [#776](https://github.com/EnMAP-Box/enmap-box/issues/776)
-* test runs locally but fails in CI  [#781](https://github.com/EnMAP-Box/enmap-box/issues/781)
+* Test runs locally but fails in CI  [#781](https://github.com/EnMAP-Box/enmap-box/issues/781)
 * [Spectral resampling] predefined sensors are not included in the plugin
   Zip [#786](https://github.com/EnMAP-Box/enmap-box/issues/786)
 * CatBoostClassifier [#790](https://github.com/EnMAP-Box/enmap-box/issues/790)
@@ -522,7 +576,7 @@ _This release was tested under QGIS 3.34 (LTR) and 3.36 (latest release)._
   the Log tab [#798](https://github.com/EnMAP-Box/enmap-box/issues/798)
 * Spectral resampling (to Sentinel-2A and B) fails with "failed to open spectral library: 'NoneType' object has no
   attribute 'source'" [#803](https://github.com/EnMAP-Box/enmap-box/issues/803)
-* macOS installation problem: installing the plugin starts a new QGIS
+* MacOS installation problem: installing the plugin starts a new QGIS
   instance [#804](https://github.com/EnMAP-Box/enmap-box/issues/804)
 * Avoid checks on equality of float results, use almostEqual
   instead [#813](https://github.com/EnMAP-Box/enmap-box/issues/813)
@@ -531,12 +585,12 @@ _This release was tested under QGIS 3.34 (LTR) and 3.36 (latest release)._
   field [#823](https://github.com/EnMAP-Box/enmap-box/issues/823)
 * Select Features, AsdsertionError isinstance (mode,
   QgsMapToolSelectionHandler.SelectionMode) [#827](https://github.com/EnMAP-Box/enmap-box/issues/827)
-* ensomap:  ImportError:cannot import name 'docstring' from 'matplotlib'
+* Ensomap:  ImportError:cannot import name 'docstring' from 'matplotlib'
   (/home/alobo/.local/lib/python3.10/site-packages/matplotlib/ __init__
   .py) [#836](https://github.com/EnMAP-Box/enmap-box/issues/836)
 * Missing Python Package (s) message is displayed at every
   start [#837](https://github.com/EnMAP-Box/enmap-box/issues/837)
-* enpt is missing and cannot be installed [#839](https://github.com/EnMAP-Box/enmap-box/issues/839)
+* Enpt is missing and cannot be installed [#839](https://github.com/EnMAP-Box/enmap-box/issues/839)
 * [EnmapBoxSettings] boolean values are not correctly handled [#851](https://github.com/EnMAP-Box/enmap-box/issues/851)
 * Problem importing EnMAP data into QGIS 3.36 [#862](https://github.com/EnMAP-Box/enmap-box/issues/862)
 * AttributeError: 'NoneType' object has no attribute '
@@ -581,7 +635,7 @@ _This release was tested under QGIS 3.28 (LTR), 3.32 and 3.34 (latest release)._
 
 #### Continuous Integration
 
-* add global option RAISE_ALL_EXCEPTIONS [#598](https://github.com/EnMAP-Box/enmap-box/issues/598)
+* Add global option RAISE_ALL_EXCEPTIONS [#598](https://github.com/EnMAP-Box/enmap-box/issues/598)
 * [Mambaforge/Conda installation] add YML file for QGIS Long Term Release (LTR)
   environment [#605](https://github.com/EnMAP-Box/enmap-box/issues/605)
 
@@ -605,21 +659,21 @@ _This release was tested under QGIS 3.28 (LTR), 3.32 and 3.34 (latest release)._
 
 #### Processing Algorithms
 
-* make feature name matching optional and not the default in ML
+* Make feature name matching optional and not the default in ML
   predictions [#297](https://github.com/EnMAP-Box/enmap-box/issues/297)
-* use direct assignment between band number and detector in EnMAP L2A product specified in the
+* Use direct assignment between band number and detector in EnMAP L2A product specified in the
   METADATA.XML [#415](https://github.com/EnMAP-Box/enmap-box/issues/415)
 * [Spectral Index Creator] add support for formulas with input bands given by center
   wavelength [#456](https://github.com/EnMAP-Box/enmap-box/issues/456)
 * [Import EnMAP L2A product] add "Exclude bad bands" option [#461](https://github.com/EnMAP-Box/enmap-box/issues/461)
 * [Classification workflow algo] the default feature matching by name is causing problems in case of duplicated
   names [#467](https://github.com/EnMAP-Box/enmap-box/issues/467)
-* implement algorithms for calculating spectral similarity between
+* Implement algorithms for calculating spectral similarity between
   classes [#469](https://github.com/EnMAP-Box/enmap-box/issues/469)
 * [Class fraction layer from categorized vector layer] add option to exclude border
   pixel [#478](https://github.com/EnMAP-Box/enmap-box/issues/478)
 * [Raster math] add option for recoding input no data values [#479](https://github.com/EnMAP-Box/enmap-box/issues/479)
-* short of spectral separability tests [#494](https://github.com/EnMAP-Box/enmap-box/issues/494)
+* Short of spectral separability tests [#494](https://github.com/EnMAP-Box/enmap-box/issues/494)
 * [Spectral resampling (to EnMAP)] update EnMAP sensor model [#496](https://github.com/EnMAP-Box/enmap-box/issues/496)
 * [Import EnMAP L2A product] support band order by detector [#515](https://github.com/EnMAP-Box/enmap-box/issues/515)
 * [Raster math] don't create empty band names by default [#532](https://github.com/EnMAP-Box/enmap-box/issues/532)
@@ -633,9 +687,9 @@ _This release was tested under QGIS 3.28 (LTR), 3.32 and 3.34 (latest release)._
   center wavelength and fwhm [#574](https://github.com/EnMAP-Box/enmap-box/issues/574)
 * [Spectral resampling algos] add option for linear
   interpolation [#580](https://github.com/EnMAP-Box/enmap-box/issues/580)
-* implement random point-vector creation from raster layer
+* Implement random point-vector creation from raster layer
   value-ranges [#593](https://github.com/EnMAP-Box/enmap-box/issues/593)
-* implement an algorithm that creates a classification layer from a rendered
+* Implement an algorithm that creates a classification layer from a rendered
   image [#611](https://github.com/EnMAP-Box/enmap-box/issues/611)
 * [Spectral resampling] use a file output widget for writing the
   SRF [#620](https://github.com/EnMAP-Box/enmap-box/issues/620)
@@ -650,7 +704,7 @@ _This release was tested under QGIS 3.28 (LTR), 3.32 and 3.34 (latest release)._
 
 * [Spectral View] use @symbol_color by default for a new profile
   visualization [#312](https://github.com/EnMAP-Box/enmap-box/issues/312)
-* make example datasets (berlin, potsdam) available via Menu > Tools > Developers > Example
+* Make example datasets (berlin, potsdam) available via Menu > Tools > Developers > Example
   Datasets [#561](https://github.com/EnMAP-Box/enmap-box/issues/561)
 * [Example Dataset] make the full EnMAP scene available for
   download [#566](https://github.com/EnMAP-Box/enmap-box/issues/566)
@@ -699,7 +753,7 @@ _This release was tested under QGIS 3.28 (LTR), 3.32 and 3.34 (latest release)._
   normalized [#587](https://github.com/EnMAP-Box/enmap-box/issues/587)
 * ModuleNotFoundError: No module named 'enmapboxexampledata' [#588](https://github.com/EnMAP-Box/enmap-box/issues/588)
 * [Raster math] broken link [#591](https://github.com/EnMAP-Box/enmap-box/issues/591)
-* import L2A EnMAP data - error [#595](https://github.com/EnMAP-Box/enmap-box/issues/595)
+* Import L2A EnMAP data - error [#595](https://github.com/EnMAP-Box/enmap-box/issues/595)
 * Raster Math IndexError: list index out of range [#601](https://github.com/EnMAP-Box/enmap-box/issues/601)
 * AttributeError:module 'numpy' has no attribute 'float'. [#604](https://github.com/EnMAP-Box/enmap-box/issues/604)
 * ValueError: node array from the pickle has an incompatible
@@ -707,7 +761,7 @@ _This release was tested under QGIS 3.28 (LTR), 3.32 and 3.34 (latest release)._
 * [Raster math] make the default output optional [#615](https://github.com/EnMAP-Box/enmap-box/issues/615)
 * [QPS readENVIHeader] reading header file fails if binary file isn't
   available [#622](https://github.com/EnMAP-Box/enmap-box/issues/622)
-* classificationfromrenderedimagealgorithm.py: TypeError (Python
+* Classificationfromrenderedimagealgorithm.py: TypeError (Python
   3.10) [#626](https://github.com/EnMAP-Box/enmap-box/issues/626)
 * [Location Browser] gives requests.exceptions.JSONDecodeError [#636](https://github.com/EnMAP-Box/enmap-box/issues/636)
 * [Location Browser] Geocoding search not working [#639](https://github.com/EnMAP-Box/enmap-box/issues/639)
@@ -730,7 +784,7 @@ _This release was tested under QGIS 3.28 (LTR), 3.32 and 3.34 (latest release)._
 * [Classification workflow] not working with testdataset [#688](https://github.com/EnMAP-Box/enmap-box/issues/688)
 * EnMap installation - trouble with Python library [#690](https://github.com/EnMAP-Box/enmap-box/issues/690)
 * Error loading 'Classification Workflow (Advanced) [#694](https://github.com/EnMAP-Box/enmap-box/issues/694)
-* EnmapBox cannot be installed through flatpack [#707](https://github.com/EnMAP-Box/enmap-box/issues/707)
+* EnmapBox cannot be installed through Flatpak [#707](https://github.com/EnMAP-Box/enmap-box/issues/707)
 * AttributeError: type object 'QgsMapLayerProxyModel' has no attribute '
   Filters'  [#713](https://github.com/EnMAP-Box/enmap-box/issues/713)
 * [Spectral View] collected pixel profiles aren't showing up inside a map
@@ -760,12 +814,12 @@ _This release was tested under QGIS 3.28 (LTR)._
 
 #### Applications
 
-* implement a Raster Band Stacking (EO4Q) app [#155](https://github.com/EnMAP-Box/enmap-box/issues/155)
+* Implement a Raster Band Stacking (EO4Q) app [#155](https://github.com/EnMAP-Box/enmap-box/issues/155)
 * Implement a Location Browser [EO4Q] app [#200](https://github.com/EnMAP-Box/enmap-box/issues/200)
-* implement Sensor Product Import (EO4Q) app [#211](https://github.com/EnMAP-Box/enmap-box/issues/211)
+* Implement Sensor Product Import (EO4Q) app [#211](https://github.com/EnMAP-Box/enmap-box/issues/211)
 * [Location Browser] support WKT geometries [#218](https://github.com/EnMAP-Box/enmap-box/issues/218)
 * [Profile Analytics] add code editor widget [#229](https://github.com/EnMAP-Box/enmap-box/issues/229)
-* connect to the QGIS Temporal Controller panel and add support for temporal raster
+* Connect to the QGIS Temporal Controller panel and add support for temporal raster
   stacks [#245](https://github.com/EnMAP-Box/enmap-box/issues/245)
 * [Raster Layer Styling] add a range-slider for interactively masking values to be
   displayed [#247](https://github.com/EnMAP-Box/enmap-box/issues/247)
@@ -781,18 +835,18 @@ _This release was tested under QGIS 3.28 (LTR)._
 
 #### Continuous Integration
 
-* enmapboxtestdata.SensorProducts problems [#318](https://github.com/EnMAP-Box/enmap-box/issues/318)
+* Enmapboxtestdata.SensorProducts problems [#318](https://github.com/EnMAP-Box/enmap-box/issues/318)
 
 #### Data / Metadata Model
 
-* support NETCDF_DIM_time format as date time metadata [#251](https://github.com/EnMAP-Box/enmap-box/issues/251)
+* Support NETCDF_DIM_time format as date time metadata [#251](https://github.com/EnMAP-Box/enmap-box/issues/251)
 
 #### GUI
 
-* allow to open/import external sensor products like Landsat via drag&drop of the products
+* Allow to open/import external sensor products like Landsat via drag&drop of the products
   folder [#124](https://github.com/EnMAP-Box/enmap-box/issues/124)
 * [Spectral Library View] use speclib default style  [#197](https://github.com/EnMAP-Box/enmap-box/issues/197)
-* allow to store project settings [#201](https://github.com/EnMAP-Box/enmap-box/issues/201)
+* Allow to store project settings [#201](https://github.com/EnMAP-Box/enmap-box/issues/201)
 
 #### Processing Algorithms
 
@@ -801,19 +855,19 @@ _This release was tested under QGIS 3.28 (LTR)._
 * [Raster math] improve temp-variable handling [#235](https://github.com/EnMAP-Box/enmap-box/issues/235)
 * [Regression-based unmixing] add option for sum of unmixing to 1
   constraint [#239](https://github.com/EnMAP-Box/enmap-box/issues/239)
-* implement a simple and interactive 3D spectral data cube
+* Implement a simple and interactive 3D spectral data cube
   visualization [#272](https://github.com/EnMAP-Box/enmap-box/issues/272)
-* implement EMIT L2A sensor product import algorithm [#278](https://github.com/EnMAP-Box/enmap-box/issues/278)
+* Implement EMIT L2A sensor product import algorithm [#278](https://github.com/EnMAP-Box/enmap-box/issues/278)
 * [Create spectral indices algorithm] result VRT shouldn't be dependent on _temp
   folder [#292](https://github.com/EnMAP-Box/enmap-box/issues/292)
 
 #### Miscellaneous
 
-* implement a MultipleRasterBandSelectionWidget [#180](https://github.com/EnMAP-Box/enmap-box/issues/180)
-* implement a Resource Gallery dev-tool [#193](https://github.com/EnMAP-Box/enmap-box/issues/193)
-* implement a custom BuildVrtStack function [#217](https://github.com/EnMAP-Box/enmap-box/issues/217)
+* Implement a MultipleRasterBandSelectionWidget [#180](https://github.com/EnMAP-Box/enmap-box/issues/180)
+* Implement a Resource Gallery dev-tool [#193](https://github.com/EnMAP-Box/enmap-box/issues/193)
+* Implement a custom BuildVrtStack function [#217](https://github.com/EnMAP-Box/enmap-box/issues/217)
 * Reporting [#258](https://github.com/EnMAP-Box/enmap-box/issues/258)
-* make typeguard optional [#345](https://github.com/EnMAP-Box/enmap-box/issues/345)
+* Make typeguard optional [#345](https://github.com/EnMAP-Box/enmap-box/issues/345)
 
 ### Fixed Bugs
 
@@ -832,8 +886,8 @@ _This release was tested under QGIS 3.28 (LTR)._
   raster [#213](https://github.com/EnMAP-Box/enmap-box/issues/213)
 * [Sensor Product Import] cancelling the import algo will still open the metadata
   file [#214](https://github.com/EnMAP-Box/enmap-box/issues/214)
-* [flatpak] Box won't start - KeyError: '__file__' [#215](https://github.com/EnMAP-Box/enmap-box/issues/215)
-* glossary links are missing in algorithm descriptions [#233](https://github.com/EnMAP-Box/enmap-box/issues/233)
+* [Flatpak] Box won't start - KeyError: '__file__' [#215](https://github.com/EnMAP-Box/enmap-box/issues/215)
+* Glossary links are missing in algorithm descriptions [#233](https://github.com/EnMAP-Box/enmap-box/issues/233)
 * [Raster math] using vector fields not working [#236](https://github.com/EnMAP-Box/enmap-box/issues/236)
 * [GEE TSE] data stretch is not working in Composite Mode [#244](https://github.com/EnMAP-Box/enmap-box/issues/244)
 * [Profile Analytics] problem with layers that have no CRS set [#252](https://github.com/EnMAP-Box/enmap-box/issues/252)
@@ -841,7 +895,7 @@ _This release was tested under QGIS 3.28 (LTR)._
   once [#254](https://github.com/EnMAP-Box/enmap-box/issues/254)
 * [Sensor Product Import] panel is not showing up in QGIS when clicking the toolbar
   button [#259](https://github.com/EnMAP-Box/enmap-box/issues/259)
-* improve EnMAP L2B product export to ENVI BSQ format [#267](https://github.com/EnMAP-Box/enmap-box/issues/267)
+* Improve EnMAP L2B product export to ENVI BSQ format [#267](https://github.com/EnMAP-Box/enmap-box/issues/267)
 * [S2 Product Import] Dataset Metadata is dropped in the
   stacking [#269](https://github.com/EnMAP-Box/enmap-box/issues/269)
 * [Spectral profile sources] Python error when selecting raster
@@ -876,7 +930,7 @@ _This release was tested under QGIS 3.28 (LTR)._
 * Several unit test errors [#366](https://github.com/EnMAP-Box/enmap-box/issues/366)
 * Moving Spectral Library view causes AttributeError: 'NoneType' object has no attribute '
   moveDock'  [#375](https://github.com/EnMAP-Box/enmap-box/issues/375)
-* syntax error within "Spectral Profiles Sources" window [#376](https://github.com/EnMAP-Box/enmap-box/issues/376)
+* Syntax error within "Spectral Profiles Sources" window [#376](https://github.com/EnMAP-Box/enmap-box/issues/376)
 * AttributeError: 'NoneType' object has no attribute '
   dataSources' [#377](https://github.com/EnMAP-Box/enmap-box/issues/377)
 * AttributeError: 'NoneType' object has no attribute '
@@ -902,7 +956,7 @@ _This release was tested under QGIS 3.28 (LTR)._
 * [Spectral View] content of GeoJSON file not correctly
   recognized [#422](https://github.com/EnMAP-Box/enmap-box/issues/422)
 * [SpecMixApp] is broken [#426](https://github.com/EnMAP-Box/enmap-box/issues/426)
-* several icons aren't available anymore [#429](https://github.com/EnMAP-Box/enmap-box/issues/429)
+* Several icons aren't available anymore [#429](https://github.com/EnMAP-Box/enmap-box/issues/429)
 * ValueError: unsupported data type: int64 [#433](https://github.com/EnMAP-Box/enmap-box/issues/433)
 * SpectralLibrary class was removed and replaced by QgsVectorLayer, which causes unittests to
   fail [#434](https://github.com/EnMAP-Box/enmap-box/issues/434)
@@ -938,16 +992,16 @@ _This release was tested under QGIS 3.26._
 
 * Interactive setting of bad bands in the Raster Layer
   Styling/Gray [#31](https://github.com/EnMAP-Box/enmap-box/issues/31)
-* support spatial profile plotting [#58](https://github.com/EnMAP-Box/enmap-box/issues/58)
-* add dual-band pseudocolor renderer [#70](https://github.com/EnMAP-Box/enmap-box/issues/70)
-* implement 3-band HSV color model renderer [#73](https://github.com/EnMAP-Box/enmap-box/issues/73)
-* implement 4-band CMYK color model renderer [#74](https://github.com/EnMAP-Box/enmap-box/issues/74)
+* Support spatial profile plotting [#58](https://github.com/EnMAP-Box/enmap-box/issues/58)
+* Add dual-band pseudocolor renderer [#70](https://github.com/EnMAP-Box/enmap-box/issues/70)
+* Implement 3-band HSV color model renderer [#73](https://github.com/EnMAP-Box/enmap-box/issues/73)
+* Implement 4-band CMYK color model renderer [#74](https://github.com/EnMAP-Box/enmap-box/issues/74)
 * [Bivariate Color Raster Renderer app] make upper-right color
   optional [#77](https://github.com/EnMAP-Box/enmap-box/issues/77)
 * [Bivariate Color Raster Renderer app] add user defined min/max
   settings [#79](https://github.com/EnMAP-Box/enmap-box/issues/79)
-* implement a Profile Analytics app [#81](https://github.com/EnMAP-Box/enmap-box/issues/81)
-* implement RGB renderer with bands from multiple raster
+* Implement a Profile Analytics app [#81](https://github.com/EnMAP-Box/enmap-box/issues/81)
+* Implement RGB renderer with bands from multiple raster
   sources [#112](https://github.com/EnMAP-Box/enmap-box/issues/112)
 
 #### Continuous Integration
@@ -957,12 +1011,12 @@ _This release was tested under QGIS 3.26._
 
 #### Data / Metadata Model
 
-* allow human-readable JSON version of the PKL dataset [#21](https://github.com/EnMAP-Box/enmap-box/issues/21)
-* support old FORCE v1.2 TSI format [#111](https://github.com/EnMAP-Box/enmap-box/issues/111)
+* Allow human-readable JSON version of the PKL dataset [#21](https://github.com/EnMAP-Box/enmap-box/issues/21)
+* Support old FORCE v1.2 TSI format [#111](https://github.com/EnMAP-Box/enmap-box/issues/111)
 
 #### Processing Algorithms
 
-* reimplement Reclassify app and algorithm [#15](https://github.com/EnMAP-Box/enmap-box/issues/15)
+* Reimplement Reclassify app and algorithm [#15](https://github.com/EnMAP-Box/enmap-box/issues/15)
 * [Spectral Index Optimizer algorithm] make it a core algo and
   overhaul [#19](https://github.com/EnMAP-Box/enmap-box/issues/19)
 
@@ -975,11 +1029,11 @@ _This release was tested under QGIS 3.26._
 
 <details><summary>Show all (49)</summary>
 
-* link extraction from glossary.rst is broken [#1](https://github.com/EnMAP-Box/enmap-box/issues/1)
-* temporal pixel profile from FORCE TSI raster not correctly displayed in
+* Link extraction from glossary.rst is broken [#1](https://github.com/EnMAP-Box/enmap-box/issues/1)
+* Temporal pixel profile from FORCE TSI raster not correctly displayed in
   SpectralView [#5](https://github.com/EnMAP-Box/enmap-box/issues/5)
-* several exampledata files are missing [#7](https://github.com/EnMAP-Box/enmap-box/issues/7)
-* fix DeprecationWarning: QgsMapLayer.saveDefaultStyle () is deprecated message, success = layer.saveDefaultStyle
+* Several exampledata files are missing [#7](https://github.com/EnMAP-Box/enmap-box/issues/7)
+* Fix DeprecationWarning: QgsMapLayer.saveDefaultStyle () is deprecated message, success = layer.saveDefaultStyle
   () [#8](https://github.com/EnMAP-Box/enmap-box/issues/8)
 * 'there is no matching overloaded signal' error on identify cursor location
   value [#12](https://github.com/EnMAP-Box/enmap-box/issues/12)
@@ -995,14 +1049,14 @@ _This release was tested under QGIS 3.26._
   work [#34](https://github.com/EnMAP-Box/enmap-box/issues/34)
 * Sample raster layer values error : "TypeError: type of argument "coverageMin" must be int; got float
   instead" [#35](https://github.com/EnMAP-Box/enmap-box/issues/35)
-* dropping a Sentinel-2 product into the MapView area isn't triggering the correct import
+* Dropping a Sentinel-2 product into the MapView area isn't triggering the correct import
   algorithm [#42](https://github.com/EnMAP-Box/enmap-box/issues/42)
 * Replace or remove user specific / local file paths [#45](https://github.com/EnMAP-Box/enmap-box/issues/45)
 * RasterReader: undefined name Qgis [#46](https://github.com/EnMAP-Box/enmap-box/issues/46)
 * Error mouse move? [#50](https://github.com/EnMAP-Box/enmap-box/issues/50)
 * Drag&drop EnMAP-Box source to QGIS will open the source twice [#60](https://github.com/EnMAP-Box/enmap-box/issues/60)
 * [GEE TSE app] change from S2_SR collection to S2_SR_HARMONIZED [#64](https://github.com/EnMAP-Box/enmap-box/issues/64)
-* bad behaviour when dropping a raster layer on a map view that has no default
+* Bad behaviour when dropping a raster layer on a map view that has no default
   style  [#80](https://github.com/EnMAP-Box/enmap-box/issues/80)
 * [Spectral Profile Sources panel] using Source = "Last raster layer" not
   working [#83](https://github.com/EnMAP-Box/enmap-box/issues/83)
@@ -1014,8 +1068,8 @@ _This release was tested under QGIS 3.26._
 * [Apply mask layer to raster layer] cannot convert float NaN to
   integer [#95](https://github.com/EnMAP-Box/enmap-box/issues/95)
 * [Raster layer styling panel] Remove style for defaut wms [#96](https://github.com/EnMAP-Box/enmap-box/issues/96)
-* incorrect symbol in plot style widget [#97](https://github.com/EnMAP-Box/enmap-box/issues/97)
-* dropping PRISMA product into EnMAP-Box is broken [#100](https://github.com/EnMAP-Box/enmap-box/issues/100)
+* Incorrect symbol in plot style widget [#97](https://github.com/EnMAP-Box/enmap-box/issues/97)
+* Dropping PRISMA product into EnMAP-Box is broken [#100](https://github.com/EnMAP-Box/enmap-box/issues/100)
 * [EnGeoMAP] GUI does not start [#101](https://github.com/EnMAP-Box/enmap-box/issues/101)
 * ModuleNotFoundError: No module named '
   geetimeseriesexplorerapp'  [#105](https://github.com/EnMAP-Box/enmap-box/issues/105)
@@ -1024,8 +1078,8 @@ _This release was tested under QGIS 3.26._
 * Missing test or example files [#110](https://github.com/EnMAP-Box/enmap-box/issues/110)
 * [Processing] scipy ndimage filters "layers were not correctly
   generated" [#116](https://github.com/EnMAP-Box/enmap-box/issues/116)
-* [Processing] Stack raster layers - 'RasterWriter' object has no attribute '
-  removeMetadata' [#117](https://github.com/EnMAP-Box/enmap-box/issues/117)
+* [Processing] Stack raster layers - 'RasterWriter' object has no attribute
+  'removeMetadata' [#117](https://github.com/EnMAP-Box/enmap-box/issues/117)
 * [Classification layer accuracy report] TypeError [#120](https://github.com/EnMAP-Box/enmap-box/issues/120)
 * [Create RGB from Class Probabilitiy / Fraction Layer algo]
   RuntimeError [#133](https://github.com/EnMAP-Box/enmap-box/issues/133)
@@ -1037,15 +1091,15 @@ _This release was tested under QGIS 3.26._
 * QgsMapLayer menus are not created in case of ModuleNotFound exceptions in
   sub-applications [#143](https://github.com/EnMAP-Box/enmap-box/issues/143)
 * [GDAL Metadata] editing metadata is broken (ENVI files only) [#147](https://github.com/EnMAP-Box/enmap-box/issues/147)
-* remove "float" button for already floating views [#157](https://github.com/EnMAP-Box/enmap-box/issues/157)
+* Remove "float" button for already floating views [#157](https://github.com/EnMAP-Box/enmap-box/issues/157)
 * [Save raster layer as algo] fix algo description [#168](https://github.com/EnMAP-Box/enmap-box/issues/168)
 * Create classification dataset (from categorized vector layer and feature raster)
   error [#177](https://github.com/EnMAP-Box/enmap-box/issues/177)
-* location map tool is broken [#242](https://github.com/EnMAP-Box/enmap-box/issues/242)
+* Location map tool is broken [#242](https://github.com/EnMAP-Box/enmap-box/issues/242)
 * [Map View] 'QgsPointXY' object has no attribute 'toCrs' [#243](https://github.com/EnMAP-Box/enmap-box/issues/243)
 * [GEE Time Series Explorer] fix problem with STAC format
   changes [#283](https://github.com/EnMAP-Box/enmap-box/issues/283)
-* netCDF4 requirement blocks main GUI [#401](https://github.com/EnMAP-Box/enmap-box/issues/401)
+* NetCDF4 requirement blocks main GUI [#401](https://github.com/EnMAP-Box/enmap-box/issues/401)
 
 </details>
 
