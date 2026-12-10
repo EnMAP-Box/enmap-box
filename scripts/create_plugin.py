@@ -117,7 +117,8 @@ def create_enmapbox_plugin(include_testdata: bool = False,
                            include_qgisresources: bool = False,
                            create_zip: bool = True,
                            copy_to_profile: bool = False,
-                           build_name: str | None = None) -> Optional[Path]:
+                           build_name: str | None = None,
+                           experimental: bool = False) -> Optional[Path]:
     if not (DIR_REPO / '.git').is_dir():
         raise NotADirectoryError(f'Not a git repository! {DIR_REPO}')
 
@@ -206,6 +207,7 @@ def create_enmapbox_plugin(include_testdata: bool = False,
     MD.mQgisMaximumVersion = config['enmapbox:metadata'].get('qgisMaximumVersion', '3.99')
     MD.mEmail = config['enmapbox:metadata']['email']
     MD.mHasProcessingProvider = True
+    MD.mIsExperimental = experimental
     MD.supportsQt6 = True
 
     MD.mVersion = VERSION
@@ -214,6 +216,15 @@ def create_enmapbox_plugin(include_testdata: bool = False,
     # WORKAROUND: set 'supportsQt6 = True' manually (needs to be done in QPS)
     with open(PATH_METADATAFILE, 'a') as file:
         file.write(f'\nsupportsQt6={MD.supportsQt6}')
+
+    # create the splashscreen
+
+    from scripts.update_splashscreen import update_splashscreen
+    path_splashscreen_png = PLUGIN_DIR / 'enmapbox/gui/splashscreen/splashscreen.png'
+    path_splashscreen_png.parent.mkdir(parents=True, exist_ok=True)
+    update_splashscreen(version=VERSION,
+                        path_png=path_splashscreen_png,
+                        experimental=experimental)
 
     # (re)-compile all enmapbox resource files
     from scripts.compile_resourcefiles import compileEnMAPBoxResources
@@ -452,6 +463,12 @@ if __name__ == "__main__":
                             -b mytestversion -> enmapboxplugin.mytestversion.zip
                             """
                                              ))
+    parser.add_argument('-e', '--experimental',
+                        required=False,
+                        default=False,
+                        help='Flag the plugin as experimental in the metadata and splashscreen',
+                        action='store_true')
+
     parser.add_argument('-p', '--profile',
                         nargs='?',
                         const=True,
@@ -470,4 +487,5 @@ if __name__ == "__main__":
                                   include_qgisresources=args.qgisresources,
                                   create_zip=not args.skip_zip,
                                   copy_to_profile=args.profile,
-                                  build_name=args.build_name)
+                                  build_name=args.build_name,
+                                  experimental=args.experimental)
