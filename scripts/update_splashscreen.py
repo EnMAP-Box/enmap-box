@@ -13,11 +13,35 @@ import xml.etree.ElementTree as ET  # nosec B405 # we need ElementTree with regi
 from pathlib import Path
 from typing import Match, Union
 
+from qgis.PyQt.QtGui import QImage, QPainter
+from qgis.PyQt.QtSvg import QSvgRenderer
+from qgis.testing import start_app
+
 DIR_REPO = Path(__file__).parents[1]
 PATH_CONFIG_FILE = DIR_REPO / 'tox.ini'
 PATH_SVG = DIR_REPO / 'artwork' / 'splashscreen.svg'
 PATH_PNG = DIR_REPO / 'enmapbox' / 'gui' / 'splashscreen' / 'splashscreen.png'
 ENV_INKSCAPE_BIN = 'INKSCAPE_BIN'
+
+
+def svg_to_png(svg_path, png_path):
+    """Convert SVG file to PNG"""
+
+    start_app()
+
+    # Get the native size of the SVG from the renderer
+    renderer = QSvgRenderer(str(svg_path))
+    default_size = renderer.defaultSize()
+    width = default_size.width()
+    height = default_size.height()
+
+    # Create image with SVG's native size
+    image = QImage(width, height, QImage.Format.Format_ARGB32)
+    image.fill(0)  # Transparent background
+    painter = QPainter(image)
+    renderer.render(painter)
+    image.save(str(png_path), "PNG")
+    painter.end()
 
 
 def inkscapeBin() -> Path:
@@ -42,7 +66,10 @@ def update_splashscreen(version: str | None = None,
                         pure: bool = False,
                         path_png: Union[str, Path, None] = None,
                         path_svg: Union[str, Path, None] = None,
-                        keep_tmp: bool = False):
+                        keep_tmp: bool = False,
+                        experimental: bool = False,
+                        use_inkscape: bool = False,
+                        ):
     """
     Updates the splashscreen png file from the svg file.
     """
@@ -79,10 +106,12 @@ def update_splashscreen(version: str | None = None,
     with open(path_svg, encoding='utf-8') as f:
         tree = ET.parse(f)  # nosec B314
     root = tree.getroot()
-    # namespaces = dict([node for _, node in ET.iterparse(PATH_SVG, events=['start-ns'])])
+
     namespaces = {'inkscape': "http://www.inkscape.org/namespaces/inkscape",
                   'sodipodi': "http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd",
-                  'svg': 'http://www.w3.org/2000/svg'}
+                  'svg': "http://www.w3.org/2000/svg",
+                  'xlink': "http://www.w3.org/1999/xlink"
+                  }
 
     for prefix, namespace in namespaces.items():
         ET.register_namespace(prefix, namespace)
@@ -103,25 +132,45 @@ def update_splashscreen(version: str | None = None,
         node_bar = root.find(".//*[@inkscape:label='LowerBar']", namespaces)
         node_bar.attrib['style'] = 'display:none'
 
+    if not experimental:
+        # disable lower bar
+        node_bar = root.find(".//*[@inkscape:label='Experimental']", namespaces)
+        node_bar.attrib['style'] = 'display:none'
+
     PATH_EXPORT_TMP = path_svg.parent / 'splashscreen_tmp.svg'
 
     # PATH_EXPORT = PATH_SVG
     tree.write(PATH_EXPORT_TMP, encoding='utf8')
 
-    # see https://inkscape.org/doc/inkscape-man.html
-    cmd = [
-        #  'inkscape',
-        f'{PATH_INKSCAPE}',
-        '--export-type=png',
-        '--export-area-page',
-        f'--export-filename={path_png}',
-        f'{PATH_EXPORT_TMP}'
-    ]
+    # # Fix base64 data URIs that get corrupted by XML escaping
+    # # Read the file and restore &#10; entities that got escaped to &amp;#10;
+    # with open(PATH_EXPORT_TMP, 'r', encoding='utf-8') as f:
+    #     tmp_content = f.read()
+    #
+    # # Restore base64 data URIs - fix the XML entity encoding
+    # tmp_content = tmp_content.replace('&amp;#10;', '&#10;')
+    # tmp_content = tmp_content.replace('&amp;#13;', '&#13;')
+    #
+    # with open(PATH_EXPORT_TMP, 'w', encoding='utf-8') as f:
+    #     f.write(tmp_content)
 
-    print('Run:\n' + ' '.join(cmd))
-    print('to export the svg as png with Inkscape (https://inkscape.org)')
-    # we use nosec B603 here because we need inkscape exe from command line
-    subprocess.run(cmd, check=True)  # nosec B603 # we need inkscape from command line
+    if use_inkscape:
+        # see https://inkscape.org/doc/inkscape-man.html
+        cmd = [
+            #  'inkscape',
+            f'{PATH_INKSCAPE}',
+            '--export-type=png',
+            '--export-area-page',
+            f'--export-filename={path_png}',
+            f'{PATH_EXPORT_TMP}'
+        ]
+
+        print('Run:\n' + ' '.join(cmd))
+        print('to export the svg as png with Inkscape (https://inkscape.org)')
+        # we use nosec B603 here because we need inkscape exe from command line
+        subprocess.run(cmd, check=True)  # nosec B603 # we need inkscape from command line
+    else:
+        svg_to_png(PATH_EXPORT_TMP, path_png)
     if not keep_tmp:
         os.remove(PATH_EXPORT_TMP)
 
@@ -141,6 +190,12 @@ if __name__ == "__main__":
                         action='store_true',
                         help='Pure splashscreen, without the lower bar to show the loading status.')
 
+    parser.add_argument('-e', '--experimental',
+                        required=False,
+                        default=False,
+                        action='store_true',
+                        help='Show the experimental hint within the splashscreen.')
+
     parser.add_argument('--svg',
                         required=False,
                         default=PATH_SVG,
@@ -157,7 +212,18 @@ if __name__ == "__main__":
                         action='store_true',
                         help='Keep the temporary SVG file (splashscreen_tmp.svg) and do not delete it.')
 
+    parser.add_argument('--use-inkscape',
+                        required=False,
+                        default=False,
+                        action='store_true',
+                        help='Use Inkscape to export the PNG file instead of Qt SVG. '
+                             'May need that the Inkscape executable is specified with INKSCAPE_BIN')
+
     args = parser.parse_args()
-    update_splashscreen(version=args.version, pure=args.pure, path_png=args.png, path_svg=args.svg,
-                        keep_tmp=args.keep_tmp)
+    update_splashscreen(version=args.version,
+                        pure=args.pure,
+                        path_png=args.png, path_svg=args.svg,
+                        keep_tmp=args.keep_tmp,
+                        experimental=args.experimental,
+                        use_inkscape=args.use_inkscape)
     exit(0)
