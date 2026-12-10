@@ -80,7 +80,6 @@ def update_splashscreen(version: str | None = None,
 
     if not path_svg.is_file():
         raise FileNotFoundError(f'Could not find splashscreen svg file "{path_svg}"')
-    PATH_INKSCAPE = inkscapeBin()
 
     if path_png:
         path_png = Path(path_png)
@@ -155,6 +154,7 @@ def update_splashscreen(version: str | None = None,
     #     f.write(tmp_content)
 
     if use_inkscape:
+        PATH_INKSCAPE = inkscapeBin()
         # see https://inkscape.org/doc/inkscape-man.html
         cmd = [
             #  'inkscape',
