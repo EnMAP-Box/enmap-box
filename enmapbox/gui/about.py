@@ -123,8 +123,7 @@ class AboutDialog(QDialog):
         r = Path(DIR_REPO)
 
         # self.labelAboutText.setText(f'<html><head/><body>{ABOUT}</body></html>')
-        from enmapbox import __version__
-        __version_sha__ = '2e0358ef1bdae40ef89a73db13509c63208fc270'
+        from enmapbox import __version_sha__, __version__
         about_text = f'Version {__version__}'
         if len(__version_sha__) > 10:
             code_url = f'{REPOSITORY.replace(".git", "")}/commit/{__version_sha__}'

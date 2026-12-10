@@ -34,7 +34,6 @@ import warnings
 from pathlib import Path
 
 from osgeo import gdal
-
 from qgis.PyQt.QtCore import QSettings, PYQT_VERSION_STR
 from qgis.PyQt.QtGui import QIcon
 from qgis.core import Qgis, QgsApplication, QgsProcessingAlgorithm, QgsProcessingProvider
@@ -43,9 +42,9 @@ from qgis.gui import QgisInterface, QgsMapLayerConfigWidgetFactory
 # provide shortcuts
 
 # true version is added from .plugin.ini during plugin build process
-__version__ = 'dev'
+__version__ = 'version-name'
 # commit this version refers to. will be replaced during plugin build process
-__version_sha__ = ''
+__version_sha__ = 'version-commit-sha>'
 # note that the exampledata folder is part of the repo,
 # but will be removed from the plugin ZIP
 
