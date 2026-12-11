@@ -23,7 +23,7 @@ from ensomap.hys import feat_specind_fe1 as fe1
 # import hys.feat_specan_smgm   as smgm
 from ensomap.hys import feat_specind_ndgi as ndgi
 from ensomap.hys import feat_specind_nsmi as nsmi
-from qgis.PyQt import Qt
+from qgis.PyQt.QtCore import Qt
 from qgis.PyQt.QtWidgets import QMessageBox
 
 
@@ -148,7 +148,7 @@ class ui_map:
 
     # add soil
     def add_soil(self, name, prod, prod_name):
-        self.gui.widget_row(alignment=Qt.AlignLeft)
+        self.gui.widget_row(alignment=Qt.AlignmentFlag.AlignLeft)
         self.gui.widget_push_button('Info', action=self.make_display_info(prod.__info__))
         self.gui.widget_check_button(prod.__gui__, ID=name)
         self.gui.widget_row_close()

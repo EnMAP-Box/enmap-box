@@ -13,7 +13,7 @@ from ensomap import hys
 from ensomap.hys import mask_specind_ncai as ncai
 from ensomap.hys import mask_specind_ndrbi as ndrbi
 from ensomap.hys import mask_specind_ndvi as ndvi
-from qgis.PyQt import Qt
+from qgis.PyQt.QtCore import Qt
 
 
 class ui_msk:
@@ -109,19 +109,19 @@ class ui_msk:
         self.gui.widget_label(text='Refine threshold values:', height=15)
         self.gui.widget_row_close()
 
-        self.gui.widget_row(alignment=Qt.AlignLeft)
+        self.gui.widget_row(alignment=Qt.AlignmentFlag.AlignLeft)
         self.gui.widget_label(text=' - NDRBI (common threshold range: around 1.0):',
                               width=270)
         self.gui.widget_text(ID='msk_txt_th_ndrbi', text=str(ndrbi.__th_default__), edit=True, width=40)
         self.gui.widget_row_close()
 
-        self.gui.widget_row(alignment=Qt.AlignLeft)
+        self.gui.widget_row(alignment=Qt.AlignmentFlag.AlignLeft)
         self.gui.widget_label(text=' - NDVI (common threshold range: 0.2 - 0.4):',
                               width=270)
         self.gui.widget_text(ID='msk_txt_th_ndvi', text=str(ndvi.__th_default__), edit=True, width=40)
         self.gui.widget_row_close()
 
-        self.gui.widget_row(alignment=Qt.AlignLeft)
+        self.gui.widget_row(alignment=Qt.AlignmentFlag.AlignLeft)
         self.gui.widget_label(text=' - nCAI (common threshold range: 0.01 - 0.04):',
                               width=270)
         self.gui.widget_text(ID='msk_txt_th_ncai', text=str(ncai.__th_default__), edit=True, width=40)
@@ -154,7 +154,7 @@ class ui_msk:
 
     # # add soil
     # def add_soil(self, name, prod, prod_name):
-    #     self.gui.widget_row(alignment=Qt.AlignLeft)
+    #     self.gui.widget_row(alignment=Qt.AlignmentFlag.AlignLeft)
     #     self.gui.widget_push_button('Info', action=self.make_display_info(prod.__info__))
     #     self.gui.widget_check_button(prod.__gui__, ID=name)
     #     self.gui.widget_row_close()
