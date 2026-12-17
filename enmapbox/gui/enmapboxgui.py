@@ -188,7 +188,7 @@ class EnMAPBoxUI(QMainWindow):
         # self.showMaximized()
         self.setAcceptDrops(True)
 
-        self.setWindowTitle('EnMAP-Box 3 ({})'.format(enmapbox.__version__))
+        self.setWindowTitle('EnMAP-Box ({})'.format(enmapbox.__version__))
 
         # add a toolbar for EO4Q apps
         self.mEo4qToolbar = QToolBar('Earth Observation for QGIS (EO4Q)')
