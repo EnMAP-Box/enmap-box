@@ -26,7 +26,7 @@ from qgis.PyQt.QtGui import QIcon
 from qgis.PyQt.QtWidgets import QAction
 from qgis.PyQt.QtWidgets import QMessageBox
 from qgis.PyQt.QtXml import QDomDocument
-from qgis.core import QgsRasterLayer, QgsVectorLayer, QgsProject, Qgis
+from qgis.core import QgsRasterLayer, QgsVectorLayer, QgsProject, Qgis, QgsMessageLog
 from qgis.gui import QgisInterface, QgsDockWidget
 
 from enmapbox.dependencycheck import missingTestData, installTestData, PIPPackage
@@ -231,6 +231,8 @@ class EnMAPBoxPlugin(object):
         """
         if not self.corePackagesAvailable():
             info = self.missingPackageInfos(self.mMissingCoreRequirements, cli=True)
+            print(f'enmapboxplugin error:\n{info}', file=sys.stderr)
+            QgsMessageLog.logMessage(info, 'EnMAP-Box', QgsMessageLog.CRITICAL)
             raise ModuleNotFoundError(info)
 
         import enmapbox
