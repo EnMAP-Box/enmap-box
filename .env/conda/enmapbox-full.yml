@@ -1,4 +1,4 @@
-# EnMAP-Box conda environment (generated 2026-12-09 16:12:57)
+# EnMAP-Box conda environment (generated 2026-12-21 17:15:23)
 # run to install: conda env create -n enmapbox-full --file=enmapbox-full.yml
 # run to update: conda env update -n enmapbox-full --file=enmapbox-full.yml --prune
 # run to delete: conda env remove -n enmapbox-full
@@ -56,4 +56,5 @@ dependencies:
 name: enmapbox-full
 variables:
   PYQTGRAPH_QT_LIB: PyQt6
+  PYTHONNOUSERSITE: 1
   QT_MAC_WANTS_LAYER: 1
