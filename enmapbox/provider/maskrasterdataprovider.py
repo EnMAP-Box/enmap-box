@@ -11,7 +11,6 @@ from qgis.core import QgsRasterLayer, QgsRectangle, QgsRasterBlockFeedback, QgsP
 
 
 class MaskRasterDataProvider(QgsRasterDataProvider):
-    # ALL_INSTANCES = dict()
     NAME = 'MaskRasterDataProvider'
     DESCRIPTION = 'mask raster data provider'
 
@@ -25,13 +24,6 @@ class MaskRasterDataProvider(QgsRasterDataProvider):
     P_MaskBits = 'maskBits'
 
     PARENT = QObject()
-
-    # @staticmethod
-    # def _release_sip_deleted():
-    #     to_delete = {k for k, o in MaskRasterDataProvider.ALL_INSTANCES.items()
-    #                  if sip.isdeleted(o)}
-    #     for k in to_delete:
-    #         MaskRasterDataProvider.ALL_INSTANCES.pop(k)
 
     def __init__(self, uri: str):
         super().__init__()
