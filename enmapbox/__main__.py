@@ -18,11 +18,10 @@
 """
 import argparse
 import site
-from contextlib import suppress
 from pathlib import Path
 
 from qgis.PyQt.QtWidgets import QApplication
-from qgis.core import QgsProject, QgsApplication
+from qgis.core import QgsProject, QgsApplication, QgsRasterLayer
 
 site.addsitedir(str(Path(__file__).parents[1]))
 
@@ -67,15 +66,20 @@ def run(
     print('## EnMAP-Box started')
     if load_example_data:
         enmapBox.loadExampleData()
-    if True and sources is not None:
-        for source in enmapBox.addSources(sourceList=sources):
-            from enmapbox.gui.datasources.datasources import SpatialDataSource
+    if sources:
+        from enmapbox.gui.datasources.datasources import SpatialDataSource
+
+        layers = []
+        for source in enmapBox.addSources(sources):
             if isinstance(source, SpatialDataSource):
-                with suppress(Exception):
-                    # add as map
-                    lyr = source.asMapLAyer()
-                    dock = enmapBox.createDock('MAP')
-                    dock.addLayers([lyr])
+                layer = source.asMapLayer(enmapBox.project())
+                if layer is not None and layer.isValid() and layer.isSpatial():
+                    layers.append(layer)
+
+        if layers:
+            # Keep vectors visible above opaque rasters.
+            layers.sort(key=lambda layer: isinstance(layer, QgsRasterLayer))
+            enmapBox.createMapDock().addLayers(layers)
 
     if not qAppExists:
         print('Execute QgsApplication')
@@ -87,7 +91,7 @@ def run(
         return 0
 
 
-if __name__ == '__main__':
+def main(argv=None):
     parser = argparse.ArgumentParser(description='Start the EnMAP-Box')
     parser.add_argument('-d', '--debug', required=False, help='Debug mode with more outputs', action='store_true')
     # parser.add_argument('-x', '--no_exec', required=False, help='Close EnMAP-Box if QApplication is not existent',
@@ -99,13 +103,12 @@ if __name__ == '__main__':
         help="Set UI theme, e.g. 'Night Mapping', 'Blend of Gray', 'default'. "
              "Run QgsApplication.uiThemes().keys() to explore available themes."
     )
-    args = parser.parse_args()
+    parser.add_argument('sources', nargs='*', help='Data sources to load together in a new map if spatial')
+    args = parser.parse_args(argv)
 
-    load_core_apps = True
-    load_other_apps = True
-    if args.core:
-        load_core_apps = False
-        load_other_apps = False
+    return run(debug=args.debug, sources=args.sources, load_core_apps=not args.core, load_other_apps=not args.core,
+               load_example_data=args.exampledata, ui_theme=args.uitheme)
 
-    run(debug=args.debug, load_core_apps=load_core_apps, load_other_apps=load_other_apps,
-        load_example_data=args.exampledata, ui_theme=args.uitheme)
+
+if __name__ == '__main__':
+    main()

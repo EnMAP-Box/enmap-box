@@ -33,6 +33,8 @@ from qgis.gui import (
 
 from enmapbox import DIR_REPO
 from enmapbox import initAll
+from enmapbox.__main__ import main
+from enmapbox.exampledata import hires, landcover_point
 from enmapbox.gui.contextmenus import EnMAPBoxContextMenuRegistry, EnMAPBoxAbstractContextMenuProvider
 from enmapbox.gui.dataviews.docks import Dock
 from enmapbox.gui.dataviews.mapdock import MapDock
@@ -49,6 +51,35 @@ initAll()
 
 
 class EnMAPBoxTests(EnMAPBoxTestCase):
+
+    def test_startup_sources(self):
+        readme = str(pathlib.Path(DIR_REPO) / 'README.md')
+        main(['--core', hires, landcover_point, readme])
+
+        emb = EnMAPBox.instance()
+        sources = [uri.split('|')[0] for uri in emb.dataSources()]
+        self.assertCountEqual(sources, [hires, landcover_point, readme])
+        docks = emb.docks(MapDock)
+        self.assertEqual(len(docks), 1)
+        layers = [node.layer() for node in docks[0].layerTree().findLayers()]
+        self.assertEqual(len(layers), 2)
+        self.assertIsInstance(layers[0], QgsVectorLayer)
+        self.assertIsInstance(layers[1], QgsRasterLayer)
+
+    def test_startup_nonspatial_source(self):
+        readme = str(pathlib.Path(DIR_REPO) / 'README.md')
+        main(['--core', readme])
+
+        emb = EnMAPBox.instance()
+        self.assertEqual(emb.dataSources(), [readme])
+        self.assertFalse(emb.docks(MapDock))
+
+    def test_startup_without_sources(self):
+        main(['--core'])
+
+        emb = EnMAPBox.instance()
+        self.assertFalse(emb.dataSources())
+        self.assertFalse(emb.docks(MapDock))
 
     @unittest.skipIf(not (pathlib.Path(DIR_REPO) / 'qgisresources').is_dir(), 'qgisresources dir does not exist')
     def test_find_qgis_resources(self):
