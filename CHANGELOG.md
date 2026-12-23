@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## Version 4.0.1 (2026-12-23)
+
+* fixed import of spectral profiles
+* EnMAP-Box can be opened from CLI with source files
+* conda environment files exclude user site-lib by default
+* improved attribute reading of spectral profiles from EcoSIS CSV files
+
 ## Version 4.0.0 (2026-12-10)
 
 This release was tested under QGIS 4.2. and 4.4 (latest release).
@@ -476,7 +483,7 @@ _This release was tested under QGIS 3.34 (LTR) and 3.38 (latest release)._
   object [#980](https://github.com/EnMAP-Box/enmap-box/issues/980)
 * [changelog] fix collapsable section for issues [#990](https://github.com/EnMAP-Box/enmap-box/issues/990)
 * [Location Browser] requests.exceptions.JSONDecodeError: Expecting value: line 1 column 1 (char
-    0) [#1017](https://github.com/EnMAP-Box/enmap-box/issues/1017)
+  0) [#1017](https://github.com/EnMAP-Box/enmap-box/issues/1017)
 * [Import XYZ product] performance issue with scaled reflectance
   raster [#1028](https://github.com/EnMAP-Box/enmap-box/issues/1028)
 * [Classification layer accuracy report] confusion matrix layout is

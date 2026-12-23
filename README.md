@@ -273,6 +273,12 @@ Replace it with your own EnMAP-Box fork from which you can create pull requests.
     python enmapbox
     ````
 
+    You can also pass one or more paths to load data sources at startup. Spatial layers open together in a new map view.
+
+    ````bash
+    python enmapbox enmapbox/exampledata/aerial_potsdam.tif enmapbox/exampledata/landcover_potsdam_point.gpkg
+    ````
+
 ## 4. Setup your IDE, e.g. PyCharm
 
 tbd.
