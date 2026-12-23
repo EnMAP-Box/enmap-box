@@ -199,7 +199,8 @@ def update_yaml(dir_yaml,
 
     variables = {
         'QT_MAC_WANTS_LAYER': 1,
-        'PYQTGRAPH_QT_LIB': QT_LIB
+        'PYQTGRAPH_QT_LIB': QT_LIB,
+        'PYTHONNOUSERSITE': 1,
     }
     environment['variables'] = variables
 

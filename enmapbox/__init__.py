@@ -329,7 +329,8 @@ def initAll():
 
     from qgis.utils import iface
     from enmapbox.gui.enmapboxsettingsgui import EnMAPBoxSettingsPageWidgetFactory
-    iface.registerOptionsWidgetFactory(EnMAPBoxSettingsPageWidgetFactory.instance())
+    if iface is not None:
+        iface.registerOptionsWidgetFactory(EnMAPBoxSettingsPageWidgetFactory.instance())
 
     initEnMAPBoxResources()
     from enmapbox.qgispluginsupport.qps import registerDataProviders
