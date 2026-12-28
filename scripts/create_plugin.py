@@ -209,14 +209,8 @@ def create_enmapbox_plugin(include_testdata: bool = False,
     MD.mEmail = config['enmapbox:metadata']['email']
     MD.mHasProcessingProvider = True
     MD.mIsExperimental = experimental
-    MD.supportsQt6 = True
-
     MD.mVersion = VERSION
-    MD.writeMetadataTxt(PATH_METADATAFILE)
-
-    # WORKAROUND: set 'supportsQt6 = True' manually (needs to be done in QPS)
-    with open(PATH_METADATAFILE, 'a') as file:
-        file.write(f'\nsupportsQt6={MD.supportsQt6}')
+    MD.writeMetadataTxt(str(PATH_METADATAFILE))
 
     # create the splashscreen
 
